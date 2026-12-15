@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="es" dir="ltr">
+<head>
+  <script src="../_shared/mute.js"></script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <link rel="stylesheet" href="../_shared/theme.css">
+  <script src="../_shared/i18n.js"></script>
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" charset="utf-8"></script>
+  <title>Candy Crush Clone</title>
+</head>
+<body>
+  <div class="container">
+    <audio id="my-audio" loop>
+      <source src="./assets/songs/Candy Crush Loop5.mp3" type="audio/mpeg">
+    </audio>
+
+    <div class="grid-container">
+      <div class="score-board">
+        <div class="t-stat"><span class="l" data-i18n="compartido.puntos">Puntos</span><span class="v" id="score">0</span></div>
+        <button value="start" id="toggle-audio" aria-label="Sonido" data-i18n-attr="aria-label:candy.sonido"><span id="audio-icon">🔇</span></button>
+      </div>
+
+      <div class="grid">
+        <button value="start" id="start-button">
+          <h1 data-i18n="compartido.jugar">Jugar</h1>
+        </button>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

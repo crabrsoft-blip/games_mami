@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <script src="../_shared/mute.js"></script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+  <title>Rompeladrillos</title>
+  <link rel="stylesheet" href="../_shared/theme.css">
+  <script src="../_shared/i18n.js"></script>
+  <style>
+    body { position: fixed; inset: 0; overflow: hidden; }
+    html, body { background-color: var(--bg1); background-image: var(--bg-image); }
+    #box, #BrickItDiv { overflow: hidden; background: #0b0b24; border-radius: 4px; box-shadow: 0 0 0 4px #fbbf24, 0 0 28px 6px rgba(251,191,36,.55), 0 12px 40px rgba(0,0,0,.6); }
+    #box canvas { display: block; }
+    .BrickItGameCanvas { background: #0b0b24; }
+  </style>
+</head>
+<body>
+  <div style="display:none">
+    <audio id="hitBrick" src="audio/hitBrick.mp3"></audio><audio id="hitPad" src="audio/hitPad.mp3"></audio><audio id="loseLive" src="audio/loseLive.mp3"></audio>
+    <audio id="startGame" src="audio/startGame.mp3"></audio><audio id="finishLevel" src="audio/finishLevel.mp3"></audio><audio id="gameOver" src="audio/gameOver.mp3"></audio><audio id="winner" src="audio/winner.mp3"></audio>
+    <img id="leftThumb" src="img/left-thumb.png"><img id="rightThumb" src="img/right-thumb.png">
+  </div>
+  <div id="box"></div>
+  <script src="../_shared/scalefit.js"></script>
+  <script>
+    var net; var touch = ('ontouchstart' in window) || navigator.maxTouchPoints > 0;
+    var myBrowser = { isMobile: touch, isAppMode: true, device: { family: '', generation: '' }, OS: { name: '', version: '' } };
+    net = window.net || {}; net.pretopia = net.pretopia || {}; net.pretopia.DEVICE = myBrowser;
+  </script>
+  <script src="brickit.js"></script>
+  <script src="lang.js"></script>
+  <script>
+    I18N.ready.then(function () {
+      var box = document.getElementById('box');
+      // Horizontal: 650×455. Vertical (móvil): zona más estrecha y alta, con ladrillos más pequeños.
+      var p = { attachKeyboard: true, attachTouchControls: true, attachTouchSwipe: false, enableSoundFX: true,
+        audio_hitBrick: 'hitBrick', audio_hitPad: 'hitPad', audio_loseLive: 'loseLive', audio_startGame: 'startGame',
+        audio_finishLevel: 'finishLevel', audio_gameOver: 'gameOver', audio_winner: 'winner' };
+      var W = 650, H = 455;
+      if (window.innerWidth < window.innerHeight * 0.9) {
+        W = 340; H = Math.max(440, Math.min(640, Math.round(340 * window.innerHeight / window.innerWidth)));
+        p.gameAreaWidth = W; p.gameAreaHeight = H; p.brickWidth = 24; p.brickHeight = 17; p.padWidth = 66; p.padHeight = 11;
+        p.padBottomOffset = 40; p.ballRadius = 5; p.padSpeed = 7; p.defaultBallSpeed = 3;
+      }
+      ScaleFit.init(box, W, H);
+      box.id = 'BrickItDiv';
+      var game = new net.pretopia.BrickIt('BrickItDiv');
+      game.main(p);
+      document.addEventListener('visibilitychange', function () { if (document.hidden) { try { game.pause(true); } catch (e) {} } });
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,14 @@
+{
+  "title": "Rebota y sube",
+  "description": "Salta de plataforma en plataforma sin parar de subir",
+  "emoji": "🏀",
+  "color": "#f59e0b",
+  "order": 14,
+  "added": "2026-12-13",
+  "exclude": [
+    "img/bounceit-splash.png"
+  ],
+  "tags": [
+    "reflejos"
+  ]
+}

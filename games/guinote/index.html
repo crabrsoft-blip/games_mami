@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <script src="../_shared/mute.js"></script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+  <title>Guiñote</title>
+  <link rel="stylesheet" href="../_shared/theme.css">
+  <script src="../_shared/i18n.js"></script>
+  <link rel="stylesheet" href="guinote.css">
+</head>
+<body>
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="s0" viewBox="-10 -10 20 20"><circle r="9" fill="#f59e0b" stroke="#92400e" stroke-width="1.5"/><circle r="5.5" fill="none" stroke="#92400e" stroke-width="1"/><circle r="2.2" fill="#fde68a" stroke="#92400e" stroke-width=".8"/></symbol>
+    <symbol id="s1" viewBox="-10 -10 20 20"><path d="M-7-8H7C7 0 3.5 3.5 1.2 4.5V7.5H5.5V9.5H-5.5V7.5H-1.2V4.5C-3.5 3.5-7 0-7-8Z" fill="#dc2626" stroke="#7f1d1d" stroke-width="1.2"/><path d="M-4.5-6.2H4.5" stroke="#fca5a5" stroke-width="1.2"/></symbol>
+    <symbol id="s2" viewBox="-10 -10 20 20"><path d="M0-10L2.6-6V3H-2.6V-6Z" fill="#cbd5e1" stroke="#1e3a8a" stroke-width="1.1"/><rect x="-6" y="3" width="12" height="2" rx="1" fill="#1d4ed8"/><rect x="-1.1" y="5" width="2.2" height="3" fill="#1e3a8a"/><circle cy="9" r="1.4" fill="#1d4ed8"/></symbol>
+    <symbol id="s3" viewBox="-10 -10 20 20"><g transform="rotate(28)"><path d="M-2.2 9L-3.6-4Q-6-9 0-10Q6-9 3.6-4L2.2 9Z" fill="#16a34a" stroke="#14532d" stroke-width="1.2"/><circle cx="-1" cy="-3" r=".9" fill="#14532d"/><circle cx="1.4" cy="0" r=".9" fill="#14532d"/></g></symbol>
+  </svg>
+
+  <main id="game">
+    <header id="top">
+      <div id="score" class="t-panel">
+        <div class="team"><b id="n0">Nosotros</b><span id="t0">0</span><small id="h0">mano 0</small></div>
+        <div class="team"><b id="n1">Ellos</b><span id="t1">0</span><small id="h1">mano 0</small></div>
+      </div>
+      <div id="deck" class="t-panel"><div id="trumpcard"></div><div class="dk"><small data-i18n="guinote.triunfo">Triunfo</small><b id="trumpname">—</b><small id="stockn"></small></div></div>
+      <button id="b-menu" class="t-btn">☰</button>
+    </header>
+    <section id="opp2" class="oppH"></section>
+    <section id="opp3" class="oppV"></section>
+    <section id="table"><div id="tcont"></div></section>
+    <section id="opp1" class="oppV"></section>
+    <div id="acts"><span id="msg"></span><span id="btns"></span></div>
+    <section id="hand"></section>
+  </main>
+
+  <div id="menu" class="t-overlay">
+    <h2>🂡 Guiñote</h2>
+    <div class="opt"><span data-i18n="guinote.modalidad">Modalidad</span>
+      <div class="seg" id="seg-mode">
+        <button data-v="4"><span data-i18n="guinote.cuatro">👥 4 jugadores</span><small data-i18n="guinote.enParejas">en parejas</small></button><button data-v="2"><span data-i18n="guinote.dos">🙂 2 jugadores</span><small data-i18n="guinote.contraMaquina">tú contra la máquina</small></button>
+      </div></div>
+    <div class="opt" id="opt-deck" hidden><span data-i18n="guinote.cartas">Cartas</span><div class="seg" id="seg-deck"></div></div>
+    <button class="t-btn primary" id="b-play" data-i18n="compartido.jugar">Jugar</button>
+    <button class="t-btn" id="b-rules" data-i18n="guinote.reglasBtn">📖 Reglas</button>
+    <button class="t-btn" id="b-cancel" hidden data-i18n="guinote.seguirPartida">Seguir con la partida</button>
+  </div>
+
+  <div id="rules" class="t-overlay" hidden>
+    <h2 data-i18n="guinote.reglas">Reglas</h2>
+    <div class="rtext">
+      <p data-i18n-html="guinote.r1_html"><b>Baraja:</b> 40 cartas. Fuerza: As, 3, Rey, Caballo, Sota, 7, 6, 5, 4, 2. Valen: As 11, 3 10, Rey 4, Caballo 3, Sota 2; el resto 0. Cada jugador tiene 5 cartas; la carta que queda boca arriba marca el <b>triunfo</b>.</p>
+      <p data-i18n-html="guinote.r2_html"><b>Baza:</b> gana el triunfo más alto o, si no hay, la carta más alta del palo de salida. Quien gana sale y roba primero. Mientras queda mazo puedes jugar cualquier carta.</p>
+      <p data-i18n-html="guinote.r3_html"><b>Arrastre</b> (mazo vacío): hay que servir del palo y superar si puedes; si no tienes del palo, fallar con triunfo. Si tu compañero va ganando, no tienes obligación de superar ni de fallar.</p>
+      <p data-i18n-html="guinote.r4_html"><b>Cantes</b> (al ganar una baza, antes de salir): Rey y Caballo del mismo palo valen 20, y 40 en el triunfo. Una vez por palo.</p>
+      <p data-i18n-html="guinote.r5_html"><b>Cambiar el 7</b> de triunfo por la carta de triunfo visible, también tras ganar una baza.</p>
+      <p data-i18n-html="guinote.r6_html"><b>Diez de últimas:</b> 10 puntos para quien gana la última baza. Cada mano reparte 130 puntos; la partida es a <b>101</b>.</p>
+    </div>
+    <button class="t-btn primary" id="b-rules-ok" data-i18n="guinote.entendido">Entendido</button>
+  </div>
+
+  <div id="end" class="t-overlay" hidden>
+    <h2 id="end-title"></h2>
+    <div id="end-body"></div>
+    <button class="t-btn primary" id="b-next" data-i18n="guinote.siguiente">Siguiente mano</button>
+  </div>
+  <script src="guinote.js"></script>
+</body>
+</html>

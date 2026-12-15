@@ -1,0 +1,12 @@
+{
+  "title": "Tetris",
+  "description": "El clásico: encaja las piezas y completa líneas",
+  "emoji": "🟪",
+  "color": "#7c3aed",
+  "order": 5,
+  "tags": [
+    "puzles",
+    "reflejos",
+    "clasico"
+  ]
+}

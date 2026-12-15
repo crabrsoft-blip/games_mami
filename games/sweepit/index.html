@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <script src="../_shared/mute.js"></script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+  <title>Buscaminas</title>
+  <link rel="stylesheet" href="../_shared/theme.css">
+  <link rel="stylesheet" href="../_shared/simple.css">
+  <script src="../_shared/i18n.js"></script>
+  <link rel="stylesheet" href="sweepit.css">
+</head>
+<body>
+  <main class="sg">
+    <section class="sg-top t-panel">
+      <div class="t-stat"><span class="l" data-i18n="sweepit.minas">Minas</span><span class="v" id="mines">0</span></div>
+      <div class="t-stat"><span class="l" data-i18n="sweepit.tiempo">Tiempo</span><span class="v" id="time">0:00</span></div>
+      <div class="t-stat"><span class="l" data-i18n="sweepit.mejor">Mejor</span><span class="v" id="best">–</span></div>
+    </section>
+    <section class="sg-area"><div id="board" class="sg-sq"></div></section>
+    <section class="sg-ctl">
+      <button class="t-btn" id="mode" data-i18n="sweepit.modo_cavar">⛏ Descubrir</button>
+      <button class="t-btn" id="btn-new" data-i18n="compartido.reiniciar">Empezar de nuevo</button>
+    </section>
+  </main>
+  <div id="ov" class="t-overlay">
+    <h2 id="ov-title">💣 Buscaminas</h2>
+    <p class="hint" id="ov-text" data-i18n="sweepit.ayuda">Toca una casilla para descubrirla. Los números dicen cuántas minas hay alrededor. Para marcar una mina, cambia a «Bandera» o mantén pulsada la casilla.</p>
+    <p class="hint" data-i18n="sweepit.nivel">Elige la dificultad:</p>
+    <div class="row">
+      <button class="t-btn primary" data-lv="0" data-i18n="sweepit.facil">Fácil</button>
+      <button class="t-btn primary" data-lv="1" data-i18n="sweepit.normal">Normal</button>
+      <button class="t-btn primary" data-lv="2" data-i18n="sweepit.dificil">Difícil</button>
+    </div>
+  </div>
+  <script src="sweepit.js"></script>
+</body>
+</html>

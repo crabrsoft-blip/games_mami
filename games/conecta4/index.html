@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <script src="../_shared/mute.js"></script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+  <title>Conecta 4 y tres en raya</title>
+  <link rel="stylesheet" href="../_shared/theme.css">
+  <link rel="stylesheet" href="../_shared/simple.css">
+  <script src="../_shared/i18n.js"></script>
+  <link rel="stylesheet" href="conecta4.css">
+</head>
+<body>
+  <main class="sg">
+    <section class="sg-top t-panel">
+      <div class="t-stat"><span class="l" data-i18n="c4.ganadas">Ganadas</span><span class="v" id="sw">0</span></div>
+      <div class="t-stat"><span class="l" data-i18n="c4.empates">Empates</span><span class="v" id="sd">0</span></div>
+      <div class="t-stat"><span class="l" data-i18n="c4.perdidas">Perdidas</span><span class="v" id="sl">0</span></div>
+      <button class="round" id="btn-menu" aria-label="Menú" data-i18n-attr="aria-label:app.menu">☰</button>
+    </section>
+    <section class="sg-area"><div id="board"></div></section>
+    <section class="sg-ctl">
+      <p class="hint" id="msg"></p>
+      <button class="t-btn" id="btn-undo" data-i18n="c4.deshacer">↩ Deshacer</button>
+    </section>
+  </main>
+  <div id="ov" class="t-overlay">
+    <h2 id="ov-title">🔴 Conecta 4</h2>
+    <p class="hint" id="ov-text" data-i18n="c4.ayuda">Juegas con las fichas rojas contra la máquina. En «Conecta 4» las fichas caen hasta el fondo de la columna que toques: gana quien junte cuatro en línea. En «Tres en raya», quien junte tres. No hay prisa.</p>
+    <p class="hint" data-i18n="c4.juego">Juego:</p>
+    <div class="row">
+      <button class="t-btn" data-mode="c4" data-i18n="c4.modoC4">Conecta 4</button>
+      <button class="t-btn" data-mode="ttt" data-i18n="c4.modoTtt">Tres en raya</button>
+    </div>
+    <p class="hint" data-i18n="c4.nivel">Dificultad:</p>
+    <div class="row">
+      <button class="t-btn" data-lv="0" data-i18n="sweepit.facil">Fácil</button>
+      <button class="t-btn" data-lv="1" data-i18n="sweepit.normal">Normal</button>
+    </div>
+    <p class="hint" data-i18n="c4.empieza">Empieza:</p>
+    <div class="row">
+      <button class="t-btn" data-first="0" data-i18n="c4.yo">Yo</button>
+      <button class="t-btn" data-first="1" data-i18n="c4.maquina">La máquina</button>
+    </div>
+    <div class="row">
+      <button class="t-btn primary" id="btn-play" data-i18n="compartido.jugar">Jugar</button>
+      <button class="t-btn" id="btn-close" hidden data-i18n="compartido.seguir">Seguir jugando</button>
+    </div>
+  </div>
+  <script src="conecta4.js"></script>
+</body>
+</html>

@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <script src="../_shared/mute.js"></script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+  <title>Simon dice</title>
+  <link rel="stylesheet" href="../_shared/theme.css">
+  <link rel="stylesheet" href="../_shared/simple.css">
+  <script src="../_shared/i18n.js"></script>
+  <link rel="stylesheet" href="simon.css">
+</head>
+<body>
+  <main class="sg">
+    <section class="sg-top t-panel">
+      <div class="t-stat"><span class="l" data-i18n="simon.ronda">Ronda</span><span class="v" id="round">0</span></div>
+      <div class="t-stat"><span class="l" data-i18n="compartido.record">Récord</span><span class="v" id="best">0</span></div>
+      <div class="t-stat"><span class="l" data-i18n="simon.vidas">Intentos</span><span class="v" id="lives">❤❤❤</span></div>
+      <button class="round" id="btn-menu" aria-label="Menú" data-i18n-attr="aria-label:app.menu">☰</button>
+    </section>
+    <section class="sg-area">
+      <div id="simon" class="sg-sq">
+        <button class="pad" data-k="0" id="p0" aria-label="Verde"></button>
+        <button class="pad" data-k="1" id="p1" aria-label="Rojo"></button>
+        <button class="pad" data-k="2" id="p2" aria-label="Amarillo"></button>
+        <button class="pad" data-k="3" id="p3" aria-label="Azul"></button>
+        <div id="center"><span id="ico">🎵</span></div>
+      </div>
+    </section>
+    <section class="sg-ctl">
+      <p class="hint" id="msg"></p>
+      <button class="t-btn" id="btn-rep" data-i18n="simon.repetir">🔁 Ver otra vez</button>
+    </section>
+  </main>
+  <div id="ov" class="t-overlay">
+    <h2 id="ov-title">🎵 Simon dice</h2>
+    <p class="hint" id="ov-text" data-i18n="simon.ayuda">Mira los colores que se iluminan y escucha los sonidos. Después repite la misma secuencia tocando los colores. Cada ronda añade uno más. Tienes tres intentos y no hay prisa.</p>
+    <p class="hint" data-i18n="simon.velocidad">Velocidad:</p>
+    <div class="row">
+      <button class="t-btn" data-sp="0" data-i18n="simon.lento">Pausado</button>
+      <button class="t-btn" data-sp="1" data-i18n="simon.normal">Normal</button>
+    </div>
+    <div class="row">
+      <button class="t-btn" id="btn-snd"></button>
+    </div>
+    <div class="row">
+      <button class="t-btn primary" id="btn-play" data-i18n="compartido.jugar">Jugar</button>
+      <button class="t-btn" id="btn-close" hidden data-i18n="compartido.seguir">Seguir jugando</button>
+    </div>
+  </div>
+  <script src="simon.js"></script>
+</body>
+</html>

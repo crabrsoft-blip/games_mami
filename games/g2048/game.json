@@ -1,0 +1,13 @@
+{
+  "title": "2048",
+  "description": "Une fichas iguales hasta llegar a la del 2048",
+  "emoji": "🔢",
+  "color": "#f59e0b",
+  "order": 15,
+  "added": "2026-12-13",
+  "tags": [
+    "numeros",
+    "logica",
+    "puzles"
+  ]
+}

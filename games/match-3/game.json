@@ -1,0 +1,20 @@
+{
+  "title": "Tres en raya de fichas",
+  "description": "Combina 3 o más fichas antes de que acabe el tiempo",
+  "icon": "resources/favicons/android-chrome-192x192.png",
+  "emoji": "🧩",
+  "color": "#2563eb",
+  "order": 2,
+  "exclude": [
+    "README.md",
+    "LICENSE",
+    "screenshot.png",
+    "manifest.json",
+    "match3.html",
+    "match3-example.js"
+  ],
+  "tags": [
+    "puzles",
+    "tranquilo"
+  ]
+}

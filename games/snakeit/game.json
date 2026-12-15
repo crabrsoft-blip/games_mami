@@ -1,0 +1,12 @@
+{
+  "title": "La serpiente",
+  "description": "Come manzanas y crece sin morderte la cola",
+  "emoji": "🐍",
+  "color": "#65a30d",
+  "order": 11,
+  "added": "2026-12-13",
+  "tags": [
+    "reflejos",
+    "clasico"
+  ]
+}

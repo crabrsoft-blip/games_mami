@@ -1,0 +1,346 @@
+[
+  {
+    "id": "candy-crash",
+    "title": "Candy Crash",
+    "description": "Une caramelos del mismo color",
+    "emoji": "🍬",
+    "color": "#ec4899",
+    "icon": "games/candy-crash/assets/images/red-candy.png",
+    "path": "games/candy-crash/index.html",
+    "external": false,
+    "added": "",
+    "tags": [
+      "puzles",
+      "tranquilo"
+    ]
+  },
+  {
+    "id": "match-3",
+    "title": "Tres en raya de fichas",
+    "description": "Combina 3 o más fichas antes de que acabe el tiempo",
+    "emoji": "🧩",
+    "color": "#2563eb",
+    "icon": "games/match-3/resources/favicons/android-chrome-192x192.png",
+    "path": "games/match-3/index.html",
+    "external": false,
+    "added": "",
+    "tags": [
+      "puzles",
+      "tranquilo"
+    ]
+  },
+  {
+    "id": "pez-tras-pez",
+    "title": "Pez tras pez",
+    "description": "Junta 3 fichas iguales antes de llenar los huecos",
+    "emoji": "🐟",
+    "color": "#0891b2",
+    "icon": null,
+    "path": "games/pez-tras-pez/index.html",
+    "external": false,
+    "added": "",
+    "tags": [
+      "reflejos"
+    ]
+  },
+  {
+    "id": "10block",
+    "title": "10Block",
+    "description": "Coloca las piezas y completa filas y columnas",
+    "emoji": "🧱",
+    "color": "#0ea5e9",
+    "icon": null,
+    "path": "games/10block/index.html",
+    "external": false,
+    "added": "",
+    "tags": [
+      "puzles",
+      "logica"
+    ]
+  },
+  {
+    "id": "tetris",
+    "title": "Tetris",
+    "description": "El clásico: encaja las piezas y completa líneas",
+    "emoji": "🟪",
+    "color": "#7c3aed",
+    "icon": null,
+    "path": "games/tetris/index.html",
+    "external": false,
+    "added": "",
+    "tags": [
+      "puzles",
+      "reflejos",
+      "clasico"
+    ]
+  },
+  {
+    "id": "buscarparejas",
+    "title": "Buscar parejas",
+    "description": "Da la vuelta a las cartas y encuentra las parejas",
+    "emoji": "🃏",
+    "color": "#16a34a",
+    "icon": null,
+    "path": "games/buscarparejas/index.html",
+    "external": false,
+    "added": "",
+    "tags": [
+      "memoria",
+      "tranquilo"
+    ]
+  },
+  {
+    "id": "puzzle",
+    "title": "Puzzle deslizante",
+    "description": "Ordena la foto moviendo una pieza cada vez",
+    "emoji": "🖼️",
+    "color": "#0ea5e9",
+    "icon": null,
+    "path": "games/puzzle/index.html",
+    "external": false,
+    "added": "",
+    "tags": [
+      "puzles",
+      "fotos",
+      "tranquilo"
+    ]
+  },
+  {
+    "id": "guinote",
+    "title": "Guiñote",
+    "description": "Baraja española: solo o en parejas contra la máquina",
+    "emoji": "🂡",
+    "color": "#b45309",
+    "icon": null,
+    "path": "games/guinote/index.html",
+    "external": false,
+    "added": "",
+    "tags": [
+      "cartas",
+      "estrategia",
+      "maquina",
+      "clasico"
+    ]
+  },
+  {
+    "id": "floodit",
+    "title": "Inunda",
+    "description": "Pinta el tablero de un solo color en pocos movimientos",
+    "emoji": "🎨",
+    "color": "#0ea5e9",
+    "icon": null,
+    "path": "games/floodit/index.html",
+    "external": false,
+    "added": "2026-12-13",
+    "tags": [
+      "logica",
+      "estrategia",
+      "tranquilo"
+    ]
+  },
+  {
+    "id": "sweepit",
+    "title": "Buscaminas",
+    "description": "Descubre las casillas sin pisar ninguna mina",
+    "emoji": "💣",
+    "color": "#64748b",
+    "icon": null,
+    "path": "games/sweepit/index.html",
+    "external": false,
+    "added": "2026-12-13",
+    "tags": [
+      "logica",
+      "clasico"
+    ]
+  },
+  {
+    "id": "snakeit",
+    "title": "La serpiente",
+    "description": "Come manzanas y crece sin morderte la cola",
+    "emoji": "🐍",
+    "color": "#65a30d",
+    "icon": null,
+    "path": "games/snakeit/index.html",
+    "external": false,
+    "added": "2026-12-13",
+    "tags": [
+      "reflejos",
+      "clasico"
+    ]
+  },
+  {
+    "id": "wordle",
+    "title": "Wordle",
+    "description": "Adivina la palabra secreta de cinco letras en seis intentos",
+    "emoji": "🔤",
+    "color": "#16a34a",
+    "icon": null,
+    "path": "games/wordle/index.html",
+    "external": false,
+    "added": "2026-12-13",
+    "tags": [
+      "palabras",
+      "logica"
+    ]
+  },
+  {
+    "id": "brickit",
+    "title": "Rompeladrillos",
+    "description": "Rompe todos los ladrillos con la bola: 20 niveles",
+    "emoji": "🧱",
+    "color": "#dc2626",
+    "icon": null,
+    "path": "games/brickit/index.html",
+    "external": false,
+    "added": "2026-12-13",
+    "tags": [
+      "reflejos",
+      "clasico"
+    ]
+  },
+  {
+    "id": "bounceit",
+    "title": "Rebota y sube",
+    "description": "Salta de plataforma en plataforma sin parar de subir",
+    "emoji": "🏀",
+    "color": "#f59e0b",
+    "icon": null,
+    "path": "games/bounceit/index.html",
+    "external": false,
+    "added": "2026-12-13",
+    "tags": [
+      "reflejos"
+    ]
+  },
+  {
+    "id": "g2048",
+    "title": "2048",
+    "description": "Une fichas iguales hasta llegar a la del 2048",
+    "emoji": "🔢",
+    "color": "#f59e0b",
+    "icon": null,
+    "path": "games/g2048/index.html",
+    "external": false,
+    "added": "2026-12-13",
+    "tags": [
+      "numeros",
+      "logica",
+      "puzles"
+    ]
+  },
+  {
+    "id": "sudoku",
+    "title": "Sudoku",
+    "description": "Rellena la cuadrícula sin repetir números, sin prisas",
+    "emoji": "🧮",
+    "color": "#7c3aed",
+    "icon": null,
+    "path": "games/sudoku/index.html",
+    "external": false,
+    "added": "2026-12-13",
+    "tags": [
+      "numeros",
+      "logica",
+      "tranquilo",
+      "clasico"
+    ]
+  },
+  {
+    "id": "brisca",
+    "title": "Brisca",
+    "description": "El clásico juego de cartas contra la máquina, con baraja española",
+    "emoji": "🎴",
+    "color": "#b45309",
+    "icon": null,
+    "path": "games/brisca/index.html",
+    "external": false,
+    "added": "2026-12-13",
+    "tags": [
+      "cartas",
+      "estrategia",
+      "maquina",
+      "clasico"
+    ]
+  },
+  {
+    "id": "mahjong",
+    "title": "Mahjong",
+    "description": "Quita las parejas de fichas iguales hasta vaciar el tablero",
+    "emoji": "🀄",
+    "color": "#b91c1c",
+    "icon": null,
+    "path": "games/mahjong/index.html",
+    "external": false,
+    "added": "2026-12-13",
+    "tags": [
+      "tablero",
+      "puzles",
+      "tranquilo",
+      "clasico"
+    ]
+  },
+  {
+    "id": "simon",
+    "title": "Simon dice",
+    "description": "Repite la secuencia de colores y sonidos, cada vez un poco más larga",
+    "emoji": "🎵",
+    "color": "#0891b2",
+    "icon": null,
+    "path": "games/simon/index.html",
+    "external": false,
+    "added": "2026-12-13",
+    "tags": [
+      "memoria",
+      "musica"
+    ]
+  },
+  {
+    "id": "conecta4",
+    "title": "Conecta 4 y tres en raya",
+    "description": "Partidas cortas y tranquilas contra la máquina",
+    "emoji": "🔴",
+    "color": "#2563eb",
+    "icon": null,
+    "path": "games/conecta4/index.html",
+    "external": false,
+    "added": "2026-12-13",
+    "tags": [
+      "tablero",
+      "estrategia",
+      "maquina",
+      "clasico"
+    ]
+  },
+  {
+    "id": "crucigrama",
+    "title": "Crucigrama",
+    "description": "Pasatiempo de palabras cruzadas de 4 y 5 letras, en tres niveles",
+    "emoji": "✏️",
+    "color": "#059669",
+    "icon": null,
+    "path": "games/crucigrama/index.html",
+    "external": false,
+    "added": "2026-12-13",
+    "tags": [
+      "palabras",
+      "logica",
+      "tranquilo"
+    ]
+  },
+  {
+    "id": "tuberia",
+    "title": "Tubería",
+    "description": "Une los números en orden y rellena todas las casillas con un solo trazo",
+    "emoji": "🔗",
+    "color": "#d97706",
+    "icon": null,
+    "path": "games/tuberia/index.html",
+    "external": false,
+    "added": "2026-12-13",
+    "tags": [
+      "logica",
+      "puzles",
+      "tranquilo"
+    ]
+  }
+]

@@ -1,0 +1,11 @@
+{
+  "title": "10Block",
+  "description": "Coloca las piezas y completa filas y columnas",
+  "emoji": "🧱",
+  "color": "#0ea5e9",
+  "order": 4,
+  "tags": [
+    "puzles",
+    "logica"
+  ]
+}

@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <script src="../_shared/mute.js"></script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+  <title>Wordle</title>
+  <link rel="stylesheet" href="../_shared/theme.css">
+  <script src="../_shared/i18n.js"></script>
+  <link rel="stylesheet" href="wordle.css">
+</head>
+<body>
+  <main id="game">
+    <div id="msg" role="status"></div>
+    <section id="area"><div id="grid"></div></section>
+    <section id="kb"></section>
+  </main>
+  <div id="ov" class="t-overlay">
+    <h2 id="ov-title">🔤 Wordle</h2>
+    <p class="hint" id="ov-text" data-i18n="wordle.ayuda">Adivina la palabra de 5 letras en 6 intentos (sin tildes; la Ñ sí cuenta). Verde: letra bien colocada. Amarillo: está en la palabra pero en otro sitio. Gris: no está.</p>
+    <p class="hint" data-i18n="wordle.modo">Palabras:</p>
+    <div class="row">
+      <button class="t-btn" data-mode="common" data-i18n="wordle.comunes">Comunes</button>
+      <button class="t-btn" data-mode="dict" data-i18n="wordle.todas">Todo el diccionario</button>
+    </div>
+    <button class="t-btn primary" id="btn-go" data-i18n="compartido.jugar">Jugar</button>
+  </div>
+  <script src="palabras.js"></script>
+  <script src="wordle.js"></script>
+</body>
+</html>

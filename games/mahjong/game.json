@@ -1,0 +1,14 @@
+{
+  "title": "Mahjong",
+  "description": "Quita las parejas de fichas iguales hasta vaciar el tablero",
+  "emoji": "🀄",
+  "color": "#b91c1c",
+  "order": 18,
+  "added": "2026-12-13",
+  "tags": [
+    "tablero",
+    "puzles",
+    "tranquilo",
+    "clasico"
+  ]
+}

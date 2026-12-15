@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <script src="../_shared/mute.js"></script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+  <title>Inunda</title>
+  <link rel="stylesheet" href="../_shared/theme.css">
+  <link rel="stylesheet" href="../_shared/simple.css">
+  <script src="../_shared/i18n.js"></script>
+  <link rel="stylesheet" href="floodit.css">
+</head>
+<body>
+  <main class="sg">
+    <section class="sg-top t-panel">
+      <div class="t-stat"><span class="l" data-i18n="floodit.movs">Movimientos</span><span class="v"><span id="used">0</span>/<span id="max">25</span></span></div>
+      <div class="t-stat"><span class="l" data-i18n="floodit.mejor">Mejor</span><span class="v" id="best">–</span></div>
+    </section>
+    <section class="sg-area"><div id="board" class="sg-sq"></div></section>
+    <section class="sg-ctl" id="pick"></section>
+  </main>
+  <div id="ov" class="t-overlay">
+    <h2 id="ov-title">🎨 Inunda</h2>
+    <p class="hint" id="ov-text" data-i18n="floodit.ayuda">Empieza por la esquina de arriba a la izquierda: toca un color para pintar esa zona y ganar terreno. ¡Deja todo el tablero de un solo color antes de quedarte sin movimientos!</p>
+    <button class="t-btn primary" id="btn-go" data-i18n="compartido.jugar">Jugar</button>
+  </div>
+  <script src="floodit.js"></script>
+</body>
+</html>

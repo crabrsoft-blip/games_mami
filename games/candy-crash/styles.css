@@ -1,0 +1,101 @@
+/* Candy Crash con el tema común (../_shared/theme.css) */
+:root {
+  --cell: min(70px, calc((100vw - 2 * var(--pad) - 16px) / 8), calc((100vh - 2 * var(--pad) - 16px - 70px) / 8));
+}
+
+.container {
+  position: absolute;
+  inset: 0;
+  padding: max(var(--pad), env(safe-area-inset-top)) max(var(--pad), env(safe-area-inset-right))
+           max(var(--pad), env(safe-area-inset-bottom)) max(var(--pad), env(safe-area-inset-left));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+audio { display: none; }
+
+.grid-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+
+.score-board {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  width: calc(var(--cell) * 8 + 16px);
+  height: 60px;
+  padding: 0 14px 0 20px;
+  border-radius: var(--radius);
+  background: var(--panel);
+  box-shadow: inset 0 0 0 1px var(--panel-line), 0 8px 22px rgba(0, 0, 0, .25);
+}
+.score-board .t-stat { align-items: flex-start; }
+.score-board .t-stat .v { font-size: 28px; }
+
+#toggle-audio {
+  width: 44px; height: 44px; padding: 0; border: 0; border-radius: 50%;
+  background: rgba(255, 255, 255, .16);
+  box-shadow: inset 0 0 0 1px var(--panel-line);
+}
+#audio-icon { font-size: 22px; line-height: 1; }
+
+.grid {
+  position: relative;
+  width: calc(var(--cell) * 8 + 16px);
+  height: calc(var(--cell) * 8 + 16px);
+  padding: 8px;
+  flex: none;
+  display: flex;
+  flex-wrap: wrap;
+  border-radius: var(--radius);
+  background: var(--panel);
+  box-shadow: inset 0 0 0 1px var(--panel-line), 0 8px 22px rgba(0, 0, 0, .25);
+  touch-action: none;
+}
+
+.grid div {
+  height: var(--cell);
+  width: var(--cell);
+  display: flex;
+  background-size: 100% 100%;
+  background-repeat: no-repeat;
+  touch-action: none;
+}
+
+#start-button {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  border-radius: var(--radius);
+  background: rgba(30, 6, 60, .78);
+  z-index: 3;
+}
+#start-button h1 {
+  display: inline-block;
+  margin: 0;
+  padding: 12px 34px;
+  border-radius: 999px;
+  background: #fff;
+  color: #3b0764;
+  font-size: clamp(22px, 6vmin, 30px);
+}
+
+/* Horizontal: marcador a la izquierda del tablero */
+@media (min-aspect-ratio: 13/10) {
+  :root {
+    --cell: min(70px, calc((100vh - 2 * var(--pad) - 16px) / 8), calc((100vw - 2 * var(--pad) - 16px - 190px) / 8));
+  }
+  .grid-container { flex-direction: row; align-items: center; gap: 16px; }
+  .score-board {
+    flex-direction: column; justify-content: center; gap: 14px;
+    width: 160px; height: auto; padding: 20px 12px; align-self: center;
+  }
+  .score-board .t-stat { align-items: center; }
+}

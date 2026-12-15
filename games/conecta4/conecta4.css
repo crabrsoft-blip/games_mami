@@ -1,0 +1,28 @@
+.round { width: 48px; height: 48px; border: 0; border-radius: 50%; background: rgba(255,255,255,.16); box-shadow: inset 0 0 0 1px var(--panel-line); font-size: 20px; padding: 0; }
+.sg-area { --cols: 7; --rows: 6; }
+#board { display: grid; grid-template-columns: repeat(var(--cols), 1fr); grid-template-rows: repeat(var(--rows), 1fr); gap: 0; padding: 1.2%; box-sizing: border-box;
+  width: min(100cqw, calc(100cqh * var(--cols) / var(--rows))); aspect-ratio: var(--cols) / var(--rows); background: #1d4ed8; border-radius: 16px; box-shadow: 0 0 0 3px rgba(255,255,255,.5), inset 0 -6px 0 rgba(0,0,0,.25); }
+.cell { position: relative; border: 0; padding: 0; background: transparent; min-width: 0; min-height: 0; display: grid; place-items: center; touch-action: manipulation; }
+.cell::before { content: ""; position: absolute; inset: 9%; border-radius: 50%; background: #0b1b4d; box-shadow: inset 0 4px 8px rgba(0,0,0,.5); }
+.cell .d { position: absolute; inset: 9%; border-radius: 50%; display: none; font-weight: 900; line-height: 1; place-items: center; box-shadow: inset 0 -5px 0 rgba(0,0,0,.25); }
+.cell .d.r { display: grid; background: #ef4444; } .cell .d.y { display: grid; background: #facc15; }
+.cell.last .d { box-shadow: inset 0 -5px 0 rgba(0,0,0,.25), 0 0 0 4px rgba(255,255,255,.8); }
+.cell.win .d { animation: pulse .7s ease-in-out infinite alternate; box-shadow: 0 0 0 5px #fff, 0 0 22px 6px #fff; }
+.cell.drop .d { animation: drop .32s ease-in; }
+@keyframes pulse { to { transform: scale(.82); } }
+@keyframes drop { from { transform: translateY(calc(var(--fall) * -100%)); } to { transform: none; } }
+.cell:disabled { cursor: default; }
+/* tres en raya: tablero claro con X y O */
+#board.ttt { background: #312e81; gap: 2.5%; padding: 2.5%; border-radius: 14px; }
+.ttt .cell { background: #4338ca; border-radius: 12px; }
+.ttt .cell::before { display: none; }
+.ttt .cell .d { inset: 0; background: none !important; box-shadow: none !important; font-size: calc(min(100cqw, 100cqh) / 3 * .62); }
+.ttt .cell .d.r { color: #fca5a5; } .ttt .cell .d.y { color: #fde68a; }
+.ttt .cell.last { box-shadow: 0 0 0 4px rgba(255,255,255,.7); } .ttt .cell.last .d { box-shadow: none !important; }
+.ttt .cell.win { background: #6d28d9; }
+.ttt .cell.win .d { animation: pulse .7s ease-in-out infinite alternate; }
+.sg-ctl { flex-direction: column; text-align: center; }
+#msg { min-height: 1.4em; font-size: clamp(17px, 4.5vmin, 24px) !important; color: #fff !important; font-weight: 700; }
+#btn-undo:disabled { opacity: .35; }
+@media (orientation: landscape) { .sg-ctl { align-self: stretch; justify-content: center; } }
+#btn-undo.primary { background: #fff; color: #3b0764; font-weight: 800; }

@@ -1,0 +1,29 @@
+.round { width: 48px; height: 48px; border: 0; border-radius: 50%; background: rgba(255,255,255,.16); box-shadow: inset 0 0 0 1px var(--panel-line); font-size: 20px; padding: 0; }
+#board { display: grid; grid-template-columns: repeat(9, 1fr); grid-template-rows: repeat(9, 1fr); border-radius: 10px; overflow: hidden; background: rgba(0,0,0,.35); box-shadow: 0 0 0 3px rgba(255,255,255,.55); gap: 1px; }
+.s { position: relative; display: grid; place-items: center; border: 0; padding: 0; border-radius: 0; background: rgba(255,255,255,.12); font-weight: 600; color: #e9d5ff; font-size: calc(min(100cqw, 100cqh) / 9 * .62); line-height: 1; min-width: 0; min-height: 0; }
+.s.g { color: #fff; font-weight: 800; background: rgba(255,255,255,.20); }
+.s.hl { background: rgba(251,191,36,.20); } .s.g.hl { background: rgba(251,191,36,.30); }
+.s.same { background: rgba(251,191,36,.45); }
+.s.sel { background: #fbbf24; color: #3b0764; }
+.s.err { color: #fca5a5; } .s.err.sel { color: #b91c1c; }
+.s.bx { box-shadow: inset 0 0 0 2px rgba(255,255,255,.0); }
+.s.rb { margin-right: 2px; } .s.bb { margin-bottom: 2px; }
+.notes { position: absolute; inset: 1px; display: grid; grid-template-columns: repeat(3, 1fr); grid-template-rows: repeat(3, 1fr); font-size: calc(min(100cqw, 100cqh) / 9 * .24); line-height: 1; font-weight: 600; color: #ddd6fe; pointer-events: none; }
+.notes i { font-style: normal; display: grid; place-items: center; }
+#ctl { display: flex; flex-direction: column; gap: 8px; align-items: stretch; width: 100%; }
+#pad { display: grid; grid-template-columns: repeat(9, 1fr); gap: 5px; }
+#pad button { aspect-ratio: 3 / 4; border: 0; border-radius: 12px; padding: 0; background: rgba(255,255,255,.22); box-shadow: inset 0 -3px 0 rgba(0,0,0,.18); font-weight: 800; font-size: clamp(20px, 6vw, 34px); touch-action: manipulation; }
+#pad button:active { background: rgba(255,255,255,.45); }
+#pad button:disabled { opacity: .25; }
+#tools { display: flex; gap: 8px; }
+#tools .t-btn { flex: 1 1 0; padding: 10px 4px; font-size: clamp(14px, 3.8vmin, 18px); }
+#t-note.on { background: #fbbf24; color: #3b0764; box-shadow: none; }
+@media (orientation: landscape) {
+  #pad { grid-template-columns: repeat(5, 1fr); } #pad button { aspect-ratio: 1; font-size: clamp(18px, 6vh, 30px); border-radius: 10px; }
+  #tools { flex-direction: row; } #tools .t-btn { padding: 8px 2px; font-size: 14px; }
+  #ctl { align-self: stretch; justify-content: center; }
+}
+@media (orientation: landscape) and (min-height: 600px) {
+  #pad { grid-template-columns: repeat(3, 1fr); } #pad button { aspect-ratio: 1.3; font-size: clamp(22px, 5vh, 34px); }
+  #tools { flex-direction: column; } #tools .t-btn { padding: 10px; font-size: 17px; }
+}

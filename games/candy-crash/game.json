@@ -1,0 +1,20 @@
+{
+  "title": "Candy Crash",
+  "description": "Une caramelos del mismo color",
+  "icon": "assets/images/red-candy.png",
+  "emoji": "🍬",
+  "color": "#ec4899",
+  "order": 1,
+  "exclude": [
+    "README.md",
+    "Capture.PNG",
+    "assets/songs/Candy Crush Saga Loop 1.mp3",
+    "assets/background.jpg",
+    "assets/candy-crush-background-2.png",
+    "assets/icons/*"
+  ],
+  "tags": [
+    "puzles",
+    "tranquilo"
+  ]
+}

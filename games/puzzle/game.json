@@ -1,0 +1,12 @@
+{
+  "title": "Puzzle deslizante",
+  "description": "Ordena la foto moviendo una pieza cada vez",
+  "emoji": "🖼️",
+  "color": "#0ea5e9",
+  "order": 7,
+  "tags": [
+    "puzles",
+    "fotos",
+    "tranquilo"
+  ]
+}

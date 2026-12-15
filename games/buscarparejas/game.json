@@ -1,0 +1,11 @@
+{
+  "title": "Buscar parejas",
+  "description": "Da la vuelta a las cartas y encuentra las parejas",
+  "emoji": "🃏",
+  "color": "#16a34a",
+  "order": 6,
+  "tags": [
+    "memoria",
+    "tranquilo"
+  ]
+}

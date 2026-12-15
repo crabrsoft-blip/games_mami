@@ -1,0 +1,12 @@
+{
+  "title": "Wordle",
+  "description": "Adivina la palabra secreta de cinco letras en seis intentos",
+  "emoji": "🔤",
+  "color": "#16a34a",
+  "order": 12,
+  "added": "2026-12-13",
+  "tags": [
+    "palabras",
+    "logica"
+  ]
+}

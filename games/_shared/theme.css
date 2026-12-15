@@ -1,0 +1,76 @@
+/* Tema común de todos los juegos: mismo fondo, tipografía, paneles y botones que la pantalla de inicio.
+   Úsalo con <link rel="stylesheet" href="../_shared/theme.css"> */
+:root {
+  --bg1: #2e1065;
+  --bg2: #831843;
+  --panel: rgba(255, 255, 255, .10);
+  --panel-line: rgba(255, 255, 255, .16);
+  --text: #fff;
+  --muted: rgba(255, 255, 255, .72);
+  --gold: #fbbf24;
+  --radius: 18px;
+  --pad: 10px;
+  --font: system-ui, -apple-system, "Segoe UI", Roboto, "Trebuchet MS", sans-serif;
+  --bg-image:
+    radial-gradient(900px 500px at 15% -10%, rgba(236, 72, 153, .45), transparent 60%),
+    radial-gradient(800px 600px at 110% 10%, rgba(59, 130, 246, .35), transparent 60%),
+    linear-gradient(160deg, var(--bg1), var(--bg2));
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;                 /* nunca barras de desplazamiento */
+  overscroll-behavior: none;
+  background-color: var(--bg1);
+  background-image: var(--bg-image);
+  background-repeat: no-repeat;
+  background-attachment: fixed;
+  color: var(--text);
+  font-family: var(--font);
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+}
+* { box-sizing: border-box; }
+button { font: inherit; color: inherit; cursor: pointer; }
+
+/* Panel translúcido */
+.t-panel {
+  background: var(--panel);
+  border-radius: var(--radius);
+  box-shadow: inset 0 0 0 1px var(--panel-line), 0 8px 22px rgba(0, 0, 0, .25);
+}
+
+/* Marcador: etiqueta pequeña + valor grande */
+.t-stat { display: flex; flex-direction: column; align-items: center; justify-content: center; line-height: 1.05; min-width: 0; }
+.t-stat .l { font-size: 12px; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); font-weight: 600; }
+.t-stat .v { font-size: 26px; font-weight: 800; font-variant-numeric: tabular-nums; }
+
+/* Botones */
+.t-btn {
+  border: 0;
+  border-radius: 999px;
+  padding: 12px 22px;
+  background: rgba(255, 255, 255, .16);
+  box-shadow: inset 0 0 0 1px var(--panel-line);
+  font-weight: 700;
+  font-size: 17px;
+}
+.t-btn:active { background: rgba(255, 255, 255, .30); }
+.t-btn.primary { background: #fff; color: #3b0764; box-shadow: none; }
+.t-btn.primary:active { background: #f3e8ff; }
+
+/* Pantalla superpuesta (inicio / fin de partida) */
+.t-overlay {
+  position: fixed; inset: 0; z-index: 50;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px;
+  background: rgba(30, 6, 60, .78); backdrop-filter: blur(3px);
+  text-align: center;
+}
+.t-overlay[hidden] { display: none; }
+.t-overlay h2 { margin: 0; font-size: clamp(28px, 7vmin, 44px); }

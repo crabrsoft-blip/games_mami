@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <script src="../_shared/mute.js"></script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+  <title>Buscar parejas</title>
+  <link rel="stylesheet" href="../_shared/theme.css">
+  <script src="../_shared/i18n.js"></script>
+  <style>
+    :root {
+      --gap: 10px;
+      --size: min(220px, calc((100vw - 2 * var(--pad) - 3 * var(--gap)) / 4), calc((100vh - 2 * var(--pad) - 3 * var(--gap) - 150px) / 4));
+    }
+    #game {
+      position: absolute; inset: 0;
+      padding: max(var(--pad), env(safe-area-inset-top)) max(var(--pad), env(safe-area-inset-right))
+               max(var(--pad), env(safe-area-inset-bottom)) max(var(--pad), env(safe-area-inset-left));
+      display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px;
+    }
+    #hud { display: flex; align-items: center; gap: 12px; padding: 8px 14px; }
+    #hud .t-stat { padding: 0 10px; }
+    #restart { padding: 10px 16px; font-size: 15px; }
+    .grid {
+      display: grid; grid-template-columns: repeat(4, var(--size)); grid-auto-rows: var(--size);
+      gap: var(--gap); perspective: 1000px; padding: 10px;
+    }
+    .card { position: relative; transform-style: preserve-3d; transition: transform .45s; cursor: pointer; }
+    .card.flipped { transform: rotateY(180deg); }
+    .face {
+      position: absolute; inset: 0; backface-visibility: hidden; -webkit-backface-visibility: hidden;
+      display: flex; align-items: center; justify-content: center; border-radius: 16px;
+      box-shadow: 0 5px 10px rgba(0,0,0,.28);
+    }
+    .front { background: linear-gradient(145deg, #a78bfa, #7c3aed); color: rgba(255,255,255,.85); font-size: calc(var(--size) * .42); font-weight: 800; box-shadow: inset 0 0 0 2px rgba(255,255,255,.25), 0 5px 10px rgba(0,0,0,.28); }
+    .back { background: #fff; transform: rotateY(180deg); font-size: calc(var(--size) * .5); }
+    .card.matched .back { background: #bbf7d0; box-shadow: inset 0 0 0 3px #22c55e, 0 5px 10px rgba(0,0,0,.28); }
+    .card.matched { animation: pop .4s; }
+    @keyframes pop { 50% { transform: rotateY(180deg) scale(1.08); } }
+    #win p { margin: 0; font-size: 20px; color: var(--muted); }
+
+    /* Horizontal: tablero a la izquierda, marcador a la derecha */
+    @media (min-aspect-ratio: 13/10) {
+      :root { --size: min(220px, calc((100vh - 2 * var(--pad) - 3 * var(--gap) - 20px) / 4), calc((100vw - 2 * var(--pad) - 3 * var(--gap) - 260px) / 4)); }
+      #game { flex-direction: row; gap: 24px; }
+      #hud { flex-direction: column; order: 2; padding: 16px; gap: 14px; }
+      #hud .t-stat .v { font-size: 34px; }
+    }
+  </style>
+</head>
+<body>
+  <main id="game">
+    <section id="hud" class="t-panel">
+      <div class="t-stat"><span class="l" data-i18n="parejas.movs">Movimientos</span><span class="v" id="moves">0</span></div>
+      <div class="t-stat"><span class="l" data-i18n="parejas.parejas">Parejas</span><span class="v"><span id="matches">0</span>/8</span></div>
+      <button id="restart" class="t-btn" data-i18n="parejas.reiniciar">🔄 Reiniciar</button>
+    </section>
+    <section class="grid t-panel" id="grid" aria-label="Cartas" data-i18n-attr="aria-label:parejas.cartas"></section>
+  </main>
+
+  <div id="win" class="t-overlay" hidden>
+    <h2 data-i18n="parejas.felicidades">🎉 ¡Felicidades!</h2>
+    <p id="win-text"></p>
+    <button class="t-btn primary" id="again" data-i18n="compartido.jugarOtra">Jugar otra vez</button>
+  </div>
+
+  <script>
+    const emojis = ['🚀', '🍕', '🐶', '🎸', '🌟', '🍦', '🐙', '⚽'];
+    let cartas, volteadas, bloqueo, movimientos, parejas;
+    const $ = id => document.getElementById(id);
+    const grid = $('grid');
+
+    function iniciarJuego() {
+      cartas = [...emojis, ...emojis];
+      volteadas = []; bloqueo = false; movimientos = 0; parejas = 0;
+      $('moves').textContent = 0; $('matches').textContent = 0;
+      $('win').hidden = true;
+      grid.innerHTML = '';
+      for (let i = cartas.length - 1; i > 0; i--) {          // Fisher-Yates
+        const j = Math.floor(Math.random() * (i + 1));
+        [cartas[i], cartas[j]] = [cartas[j], cartas[i]];
+      }
+      cartas.forEach(emoji => {
+        const c = document.createElement('div');
+        c.className = 'card'; c.dataset.valor = emoji;
+        c.innerHTML = `<div class="face front">?</div><div class="face back">${emoji}</div>`;
+        c.addEventListener('click', voltear);
+        grid.appendChild(c);
+      });
+    }
+
+    function voltear() {
+      if (bloqueo || this === volteadas[0] || this.classList.contains('matched') || this.classList.contains('flipped')) return;
+      this.classList.add('flipped');
+      volteadas.push(this);
+      if (volteadas.length === 2) {
+        movimientos++; $('moves').textContent = movimientos;
+        const [a, b] = volteadas;
+        if (a.dataset.valor === b.dataset.valor) {
+          a.classList.add('matched'); b.classList.add('matched');
+          volteadas = []; parejas++; $('matches').textContent = parejas;
+          if (parejas === emojis.length) setTimeout(() => {
+            $('win-text').textContent = I18N.t('parejas.win', { n: movimientos });
+            $('win').hidden = false;
+          }, 500);
+        } else {
+          bloqueo = true;
+          setTimeout(() => { a.classList.remove('flipped'); b.classList.remove('flipped'); volteadas = []; bloqueo = false; }, 800);
+        }
+      }
+    }
+
+    $('restart').onclick = iniciarJuego;
+    $('again').onclick = iniciarJuego;
+    iniciarJuego();
+  </script>
+</body>
+</html>

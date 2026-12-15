@@ -1,0 +1,13 @@
+{
+  "title": "Tubería",
+  "description": "Une los números en orden y rellena todas las casillas con un solo trazo",
+  "emoji": "🔗",
+  "color": "#d97706",
+  "order": 22,
+  "added": "2026-12-13",
+  "tags": [
+    "logica",
+    "puzles",
+    "tranquilo"
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "title": "Crucigrama",
+  "description": "Pasatiempo de palabras cruzadas de 4 y 5 letras, en tres niveles",
+  "emoji": "✏️",
+  "color": "#059669",
+  "order": 21,
+  "added": "2026-12-13",
+  "tags": [
+    "palabras",
+    "logica",
+    "tranquilo"
+  ]
+}

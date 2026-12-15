@@ -1,0 +1,12 @@
+{
+  "title": "Buscaminas",
+  "description": "Descubre las casillas sin pisar ninguna mina",
+  "emoji": "💣",
+  "color": "#64748b",
+  "order": 10,
+  "added": "2026-12-13",
+  "tags": [
+    "logica",
+    "clasico"
+  ]
+}

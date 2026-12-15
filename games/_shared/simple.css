@@ -1,0 +1,28 @@
+/* Maquetación común para los juegos sencillos (marcador + zona de juego cuadrada + controles).
+   Vertical: marcador arriba, juego en medio, controles abajo.
+   Horizontal: juego a la izquierda; marcador y controles en una columna a la derecha. */
+:root { --side: clamp(190px, 32vw, 300px); }
+.sg {
+  position: absolute; inset: 0;
+  padding: max(10px, env(safe-area-inset-top)) max(10px, env(safe-area-inset-right)) max(10px, env(safe-area-inset-bottom)) max(10px, env(safe-area-inset-left));
+  display: grid; gap: 10px;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  grid-template-areas: "top" "area" "ctl";
+}
+@media (orientation: landscape) {
+  .sg {
+    grid-template-columns: minmax(0, 1fr) var(--side);
+    grid-template-rows: auto minmax(0, 1fr);
+    grid-template-areas: "area top" "area ctl";
+  }
+}
+.sg-top { grid-area: top; display: flex; justify-content: space-around; align-items: center; gap: 8px; padding: 8px 10px; min-width: 0; }
+.sg-top .t-stat .v { font-size: clamp(20px, 5vmin, 30px); }
+.sg-area { grid-area: area; container-type: size; display: grid; place-items: center; min-height: 0; min-width: 0; }
+.sg-sq { width: min(100cqw, 100cqh); height: min(100cqw, 100cqh); }
+.sg-ctl { grid-area: ctl; display: flex; align-items: center; justify-content: center; gap: 10px; min-width: 0; }
+@media (orientation: landscape) { .sg-ctl { align-self: end; } .sg-top { flex-direction: column; } }
+.sg .hint { margin: 0; color: var(--muted); font-size: 16px; line-height: 1.4; padding: 0 20px; }
+.t-overlay .row { display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; }
+.t-overlay .t-btn.sel { background: #fbbf24; color: #3b0764; box-shadow: none; }

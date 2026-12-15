@@ -1,0 +1,64 @@
+/* Match-3 con el tema común (../_shared/theme.css) y ajuste a pantalla sin barras */
+html, body { overflow: hidden !important; height: 100%; background-color: var(--bg1) !important; background-image: var(--bg-image) !important; background-repeat: no-repeat !important; background-attachment: fixed !important; }
+body, html, * { color: #fff; font-family: var(--font); }
+.app { position: absolute; inset: 0; height: 100%; justify-content: center; padding: 6px; gap: 6px; }
+.app-container { gap: 8px; }
+.app-container, .app-container > .game-field {
+    width: min(calc(100vw - 20px), calc(100vh - 240px)) !important;
+    min-width: 120px;
+}
+@supports (height: 100dvh) {
+    .app-container, .app-container > .game-field { width: min(calc(100vw - 20px), calc(100dvh - 240px)) !important; }
+}
+.game-field { border: 0; border-radius: 18px; background: var(--panel); box-shadow: inset 0 0 0 1px var(--panel-line), 0 8px 22px rgba(0,0,0,.25); padding: 6px; }
+canvas { border-radius: 14px; }
+.header { gap: 8px; }
+.score-counter, .best-score { font-size: clamp(20px, 5vmin, 28px); font-weight: 800; }
+.score-counter__bounce { color: var(--gold); }
+.timer { box-shadow: inset 0 0 0 1px var(--panel-line); background: rgba(255,255,255,.08); }
+.footer { margin-top: 4px; }
+.footer * { color: var(--muted) !important; fill: var(--muted) !important; }
+
+/* Botones redondos / píldora como el resto de juegos */
+.button { background: rgba(255,255,255,.16); border: 0; box-shadow: inset 0 0 0 1px var(--panel-line); border-radius: 999px; padding: 8px 14px; }
+.button:active { background: rgba(255,255,255,.32); border: 0; }
+.button svg { fill: #fff !important; }
+.button:disabled, .button[disabled] { border: 0; opacity: .4; }
+.button:disabled svg, .button[disabled] svg { fill: #fff !important; }
+.button:before { background-color: rgba(251,191,36,.35) !important; }
+.button-badge { background: var(--gold) !important; color: #3b0764 !important; border: 0 !important; }
+#new-game-button svg { fill: #fff !important; }
+.controllers-item { background: rgba(255,255,255,.14) !important; color: #fff !important; border: 0 !important; border-radius: 999px; }
+.controllers-item__enabled { background: #fff !important; color: #3b0764 !important; }
+.pulse { box-shadow: none; }
+
+/* Ventana de ayuda */
+.faq-modal-content { background: #3b0764 !important; color: #fff !important; border: 1px solid var(--panel-line) !important; border-radius: 18px !important; }
+.faq-modal-content *, .faq-header * { color: #fff !important; fill: #fff !important; border-color: var(--panel-line) !important; }
+#snackbar { background: #fff; color: #3b0764; }
+
+/* Pantalla horizontal: tablero a la izquierda y el resto de controles a la derecha */
+@media (min-aspect-ratio: 13/10) {
+    .app { padding: 8px 10px; }
+    .app-container {
+        display: grid;
+        grid-template-columns: auto minmax(150px, 1fr);
+        grid-auto-rows: min-content;
+        align-content: center;
+        align-items: center;
+        column-gap: 18px;
+        row-gap: 10px;
+        width: 100% !important;
+        height: 100%;
+    }
+    .app-container > .game-field {
+        grid-column: 1;
+        grid-row: 1 / span 8;
+        align-self: center;
+        width: min(calc(100vh - 20px), 62vw) !important;
+        min-width: 120px;
+    }
+    .app-container > *:not(.game-field) { grid-column: 2; width: 100%; }
+    .header { grid-template-columns: repeat(3, auto); justify-content: space-between; }
+}
+#change-lang-button { display: none !important; }

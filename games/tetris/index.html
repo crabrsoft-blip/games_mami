@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <script src="../_shared/mute.js"></script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+  <title>Tetris</title>
+  <link rel="stylesheet" href="../_shared/theme.css">
+  <script src="../_shared/i18n.js"></script>
+  <link rel="stylesheet" href="tetris.css">
+</head>
+<body>
+  <main id="game">
+    <section id="stats" class="t-panel">
+      <div class="t-stat"><span class="l" data-i18n="compartido.puntos">Puntos</span><span class="v" id="score">0</span></div>
+      <div class="t-stat"><span class="l" data-i18n="tetris.nivel">Nivel</span><span class="v" id="level">1</span></div>
+      <div class="t-stat"><span class="l" data-i18n="tetris.lineas">Líneas</span><span class="v" id="lines">0</span></div>
+    </section>
+
+    <section id="nextbox">
+      <div id="nextpanel" class="t-panel"><canvas id="next"></canvas></div>
+      <button id="btn-pause" class="round" aria-label="Pausa" data-i18n-attr="aria-label:compartido.pausa">⏸</button>
+    </section>
+
+    <section id="boardwrap" class="t-panel"><canvas id="board"></canvas></section>
+
+    <section id="cl" class="ctl">
+      <button class="pad" data-act="left" aria-label="Izquierda" data-i18n-attr="aria-label:tetris.izq">◀</button>
+      <button class="pad" data-act="down" aria-label="Bajar" data-i18n-attr="aria-label:tetris.bajar">▼</button>
+      <button class="pad" data-act="right" aria-label="Derecha" data-i18n-attr="aria-label:tetris.der">▶</button>
+    </section>
+    <section id="cr" class="ctl">
+      <button class="pad" data-act="rotate" aria-label="Girar" data-i18n-attr="aria-label:tetris.girar">⟳</button>
+      <button class="pad accent" data-act="drop" aria-label="Caída rápida" data-i18n-attr="aria-label:tetris.caida">⤓</button>
+    </section>
+  </main>
+
+  <div id="ov-start" class="t-overlay">
+    <h2>🟪 Tetris</h2>
+    <p class="hint" data-i18n-html="tetris.ayuda_html">Toca el tablero para girar · desliza para mover<br>o usa los botones</p>
+    <button class="t-btn primary" id="btn-start" data-i18n="compartido.jugar">Jugar</button>
+  </div>
+  <div id="ov-pause" class="t-overlay" hidden>
+    <h2 data-i18n="compartido.pausa">Pausa</h2>
+    <button class="t-btn primary" id="btn-resume" data-i18n="compartido.seguir">Seguir jugando</button>
+    <button class="t-btn" id="btn-restart1" data-i18n="compartido.reiniciar">Empezar de nuevo</button>
+  </div>
+  <div id="ov-over" class="t-overlay" hidden>
+    <h2 data-i18n="compartido.fin">Fin del juego</h2>
+    <div class="t-stat"><span class="l" data-i18n="compartido.puntos">Puntos</span><span class="v" id="final">0</span></div>
+    <div class="t-stat"><span class="l" data-i18n="compartido.record">Récord</span><span class="v" id="best">0</span></div>
+    <button class="t-btn primary" id="btn-again" data-i18n="compartido.jugarOtra">Jugar otra vez</button>
+  </div>
+
+  <script src="tetris.js"></script>
+</body>
+</html>

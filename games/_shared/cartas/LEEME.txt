@@ -1,0 +1,5 @@
+Pon aquí la imagen de la baraja (png, jpg o webp): 12 columnas (cartas 1 a 12) y 5 filas:
+oros, copas, espadas, bastos y, en la última fila, una carta en blanco y el dorso.
+Después ejecuta actualizar.bat. Cada imagen de esta carpeta aparece como opción en el menú del Guiñote y de la Brisca.
+Opcional: un archivo con el mismo nombre y extensión .json (por ejemplo baraja.json) para otros formatos:
+{ "cols": 12, "rows": 5, "back": [1, 4] }   (columna y fila del dorso, empezando en 0)

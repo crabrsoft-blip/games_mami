@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <script src="../_shared/mute.js"></script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+  <title>Sudoku</title>
+  <link rel="stylesheet" href="../_shared/theme.css">
+  <link rel="stylesheet" href="../_shared/simple.css">
+  <script src="../_shared/i18n.js"></script>
+  <link rel="stylesheet" href="sudoku.css">
+</head>
+<body>
+  <main class="sg">
+    <section class="sg-top t-panel">
+      <div class="t-stat"><span class="l" data-i18n="sudoku.nivel">Nivel</span><span class="v" id="lvl">–</span></div>
+      <div class="t-stat"><span class="l" data-i18n="sudoku.faltan">Faltan</span><span class="v" id="left">0</span></div>
+      <button class="round" id="btn-menu" aria-label="Menú" data-i18n-attr="aria-label:app.menu">☰</button>
+    </section>
+    <section class="sg-area"><div id="board" class="sg-sq"></div></section>
+    <section class="sg-ctl" id="ctl">
+      <div id="pad"></div>
+      <div id="tools">
+        <button class="t-btn" id="t-erase" data-i18n="sudoku.borrar">⌫ Borrar</button>
+        <button class="t-btn" id="t-note" data-i18n="sudoku.lapiz">✏️ Lápiz</button>
+        <button class="t-btn" id="t-hint" data-i18n="sudoku.pista">💡 Pista</button>
+      </div>
+    </section>
+  </main>
+  <div id="ov" class="t-overlay">
+    <h2 id="ov-title">🧮 Sudoku</h2>
+    <p class="hint" id="ov-text" data-i18n="sudoku.ayuda">Rellena la cuadrícula para que cada fila, cada columna y cada cuadro de 3×3 tenga los números del 1 al 9 sin repetir. No hay prisa: no hay reloj. Toca una casilla y luego un número.</p>
+    <p class="hint" data-i18n="sudoku.elige">Elige la dificultad:</p>
+    <div class="row">
+      <button class="t-btn primary" data-lv="0" data-i18n="sweepit.facil">Fácil</button>
+      <button class="t-btn primary" data-lv="1" data-i18n="sweepit.normal">Normal</button>
+      <button class="t-btn primary" data-lv="2" data-i18n="sweepit.dificil">Difícil</button>
+    </div>
+    <button class="t-btn" id="btn-cont" hidden data-i18n="sudoku.continuar">Continuar la partida anterior</button>
+    <button class="t-btn" id="btn-close" hidden data-i18n="compartido.seguir">Seguir jugando</button>
+  </div>
+  <script src="sudoku.js"></script>
+</body>
+</html>

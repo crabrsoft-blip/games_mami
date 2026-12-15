@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+  <title>Juegos de Mami</title>
+  <meta name="theme-color" content="#2e1065">
+  <meta name="description" content="Mis juegos favoritos en un solo lugar">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Juegos">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <link rel="stylesheet" href="app.css">
+  <script src="games/_shared/i18n.js"></script>
+</head>
+<body>
+
+  <!-- Pantalla principal -->
+  <main id="home">
+    <header class="top">
+      <div class="brand">
+        <img src="icons/icon-192.png" alt="" width="56" height="56">
+        <div>
+          <h1>Juegos de Mami</h1>
+          <p data-i18n="app.subtitle">Elige a qué quieres jugar</p>
+        </div>
+      </div>
+      <div class="top-actions">
+        <select id="sel-lang" class="chip" aria-label="Idioma" data-i18n-attr="aria-label:app.language" hidden></select>
+        <button id="btn-credits" class="chip" data-i18n="app.credits">♥ Créditos</button>
+        <button id="btn-install" class="chip" data-i18n="app.install" hidden>⬇️ Instalar</button>
+        <button id="btn-fs-home" class="chip" data-i18n="app.fullscreen" hidden>⛶ Pantalla completa</button>
+      </div>
+    </header>
+
+    <nav id="tabs" class="tabs" role="tablist">
+      <button class="tab" role="tab" data-tab="fav"><span data-i18n="app.tabFav">⭐ Favoritos</span><span class="n"></span></button>
+      <button class="tab" role="tab" data-tab="all"><span data-i18n="app.tabAll">Todos</span><span class="n"></span></button>
+      <button class="tab" role="tab" data-tab="new"><span data-i18n="app.tabNew">🆕 Nuevos</span><span class="n"></span></button>
+      <button class="tab" role="tab" data-tab="find"><span data-i18n="app.tabFind">🔎 Buscar</span><span class="n"></span></button>
+    </nav>
+    <section id="finder" class="finder" hidden>
+      <input id="q" type="search" autocomplete="off" enterkeyhint="search" data-i18n-attr="placeholder:app.buscarPh" placeholder="Buscar juego o etiqueta…">
+      <p class="cloud-title" data-i18n="app.etiquetas">Etiquetas (toca para filtrar)</p>
+      <div id="cloud" class="cloud"></div>
+      <p id="fcount" class="hint"></p>
+    </section>
+    <section id="grid" class="grid" role="tabpanel" aria-label="Juegos" data-i18n-attr="aria-label:app.games"></section>
+    <div id="tab-empty" class="hint tab-empty" hidden>
+      <p id="tab-empty-text"></p>
+      <button id="tab-empty-btn" class="chip" data-i18n="app.verTodos">Ver todos los juegos</button>
+    </div>
+
+    <p id="ios-hint" class="hint" data-i18n-html="app.iosHint_html" hidden>Para instalarla en el iPad/iPhone: pulsa <b>Compartir</b> <span aria-hidden="true">⬆️</span> y luego <b>«Añadir a pantalla de inicio»</b>.</p>
+    <p class="hint" data-i18n-html="app.creditsNote_html">Los juegos son obra de sus autores originales. <a href="#creditos" id="link-credits">Ver créditos y licencias</a></p>
+    <p id="empty" class="hint" data-i18n="app.empty" hidden>No hay juegos todavía. Mira el archivo LEEME.md para añadir alguno.</p>
+  </main>
+
+  <!-- Créditos y agradecimientos -->
+  <section id="credits" hidden aria-label="Créditos y agradecimientos" data-i18n-attr="aria-label:creditos.title">
+    <div class="cr-inner">
+      <header class="cr-top">
+        <button id="cr-back" class="chip" data-i18n="creditos.back">← Volver</button>
+        <h2 data-i18n="creditos.title">Créditos y agradecimientos</h2>
+      </header>
+      <p class="cr-intro" data-i18n="creditos.intro">Estos juegos existen gracias al trabajo de sus autores originales, que lo compartieron en abierto. Aquí están sus nombres, sus repositorios y lo que sabemos de sus licencias. ¡Gracias a todos! 💜</p>
+
+      <article class="cr-card">
+        <h3>🍬 <span data-i18n="game.candy-crash.title">Candy Crash</span></h3>
+        <p data-i18n-html="creditos.candy.autor_html"><b>Autor:</b> WalterNJ (<a href="https://github.com/walternj" target="_blank" rel="noopener">@walternj</a>), «Candy Crush Clone».</p>
+        <p data-i18n-html="creditos.candy.repo_html"><b>Repositorio:</b> <a href="https://github.com/walternj/Candy-Crush-Clone-in-JS-HTML-and-CSS" target="_blank" rel="noopener">github.com/walternj/Candy-Crush-Clone-in-JS-HTML-and-CSS</a></p>
+        <p data-i18n-html="creditos.candy.licencia_html"><b>Licencia:</b> no hemos encontrado un archivo de licencia en el repositorio, así que los derechos siguen siendo del autor. Candy Crush es una marca de King; este es un clon no oficial.</p>
+        <p class="cr-mod" data-i18n="creditos.candy.cambios">Cambios aquí: control táctil, adaptación a pantalla, sonido sin conexión y nuevo aspecto.</p>
+      </article>
+
+      <article class="cr-card">
+        <h3>🧩 <span data-i18n="game.match-3.title">Tres en raya de fichas</span></h3>
+        <p data-i18n-html="creditos.match3.autor_html"><b>Autor:</b> Alexander Bazhanov (<a href="https://github.com/bazhanius" target="_blank" rel="noopener">@bazhanius</a>), basado en el trabajo de <b>Rembound</b> (<a href="https://github.com/rembound" target="_blank" rel="noopener">@rembound</a>).</p>
+        <p data-i18n-html="creditos.match3.repo_html"><b>Repositorios:</b> <a href="https://github.com/bazhanius/match-3-game" target="_blank" rel="noopener">bazhanius/match-3-game</a> · <a href="https://github.com/rembound/Match-3-Game-HTML5" target="_blank" rel="noopener">rembound/Match-3-Game-HTML5</a> · <a href="http://rembound.com/articles/how-to-make-a-match3-game-with-html5-canvas" target="_blank" rel="noopener">artículo original</a></p>
+        <p data-i18n-html="creditos.match3.licencia_html"><b>Licencia:</b> MIT, © 2015 Rembound.com y © 2025 Alexander Bazhanov. <a href="games/match-3/LICENSE" target="_blank" rel="noopener">Ver el texto de la licencia</a></p>
+        <p class="cr-mod" data-i18n="creditos.match3.cambios">Cambios aquí: rutas, ajuste a pantalla completa, traducción y nuevo aspecto.</p>
+      </article>
+
+      <article class="cr-card">
+        <h3>🐟 <span data-i18n="game.pez-tras-pez.title">Pez tras pez</span></h3>
+        <p data-i18n-html="creditos.pez.autor_html"><b>Autor:</b> 程序员鱼皮 (yupi, <a href="https://github.com/liyupi" target="_blank" rel="noopener">@liyupi</a>), juego original «鱼了个鱼» (YuLeGeYu). <a href="http://dogyupi.com/" target="_blank" rel="noopener">Su web</a></p>
+        <p data-i18n-html="creditos.pez.repo_html"><b>Repositorio:</b> <a href="https://github.com/liyupi/yulegeyu" target="_blank" rel="noopener">github.com/liyupi/yulegeyu</a></p>
+        <p data-i18n-html="creditos.pez.licencia_html"><b>Licencia:</b> no hemos encontrado un archivo de licencia en el repositorio, así que los derechos siguen siendo del autor.</p>
+        <p class="cr-mod" data-i18n="creditos.pez.cambios">Cambios aquí: traducción (español e inglés), sin rastreadores ni anuncios, escalado a pantalla y nuevo aspecto.</p>
+      </article>
+
+      <article class="cr-card">
+        <h3>🧱 <span data-i18n="game.10block.title">10Block</span></h3>
+        <p data-i18n-html="creditos.10block.autor_html"><b>Autor:</b> no hemos podido identificarlo. Procede de <a href="https://10block.pages.dev/" target="_blank" rel="noopener">10block.pages.dev</a>.</p>
+        <p data-i18n-html="creditos.10block.licencia_html"><b>Licencia:</b> desconocida; la página no indica ninguna.</p>
+        <p class="cr-mod" data-i18n="creditos.10block.cambios">Cambios aquí: traducción, funcionamiento sin conexión y nuevo aspecto. Si conoces al autor, dínoslo para acreditarlo.</p>
+      </article>
+
+      <article class="cr-card">
+        <h3>🟪 <span data-i18n="game.tetris.title">Tetris</span></h3>
+        <p data-i18n-html="creditos.tetris.texto_html">Versión propia creada para esta aplicación con la ayuda de <b>Claude</b> (Anthropic). Tetris® es una marca de The Tetris Company; esta es una versión no oficial del clásico juego de piezas.</p>
+      </article>
+
+      <article class="cr-card">
+        <h3>🂡 <span data-i18n="game.guinote.title">Guiñote</span></h3>
+        <p data-i18n-html="creditos.guinote.texto_html">Versión propia creada para esta aplicación con la ayuda de <b>Claude</b> (Anthropic). El juego de cartas es tradicional, y las cartas de la baraja española están dibujadas expresamente para este proyecto.</p>
+      </article>
+
+      <article class="cr-card">
+        <h3>🃏 <span data-i18n="game.buscarparejas.title">Buscar parejas</span></h3>
+        <p data-i18n-html="creditos.parejas.texto_html">Juego sencillo aportado por el propietario del proyecto (<code>buscarparejas.html</code>) y adaptado a la aplicación.</p>
+      </article>
+
+      <article class="cr-card">
+        <h3>🎨 <span data-i18n="game.floodit.title">Inunda</span> · 💣 <span data-i18n="game.sweepit.title">Buscaminas</span> · 🐍 <span data-i18n="game.snakeit.title">La serpiente</span> · 🧱 <span data-i18n="game.brickit.title">Rompeladrillos</span> · 🏀 <span data-i18n="game.bounceit.title">Rebota y sube</span></h3>
+        <p data-i18n-html="creditos.tvanas.autor_html"><b>Autor:</b> Thijs van As (<a href="https://tvanas.nl" target="_blank" rel="noopener">tvanas.nl</a>, <a href="https://github.com/tvanas" target="_blank" rel="noopener">@tvanas</a>). Sus juegos originales son FloodIt, SweepIt, SnakeIt, BrickIt y BounceIt.</p>
+        <p data-i18n-html="creditos.tvanas.repo_html"><b>Repositorio:</b> <a href="https://github.com/tvanas/html5-games" target="_blank" rel="noopener">github.com/tvanas/html5-games</a></p>
+        <p data-i18n-html="creditos.tvanas.licencia_html"><b>Licencia:</b> MIT, © 2010-2017 Thijs van As. <a href="games/_shared/LICENSE-tvanas-html5-games.txt" target="_blank" rel="noopener">Ver el texto de la licencia</a></p>
+        <p class="cr-mod" data-i18n="creditos.tvanas.cambios">Cambios aquí: Rompeladrillos y Rebota y sube usan su código original, escalado a la pantalla y traducido. Inunda, Buscaminas y La serpiente son versiones reescritas para esta aplicación a partir de sus juegos (botones grandes, tamaño adaptable, traducción).</p>
+      </article>
+
+      <article class="cr-card">
+        <h3>🔤 <span data-i18n="game.wordle.title">Wordle</span></h3>
+        <p data-i18n-html="creditos.wordle.autor_html"><b>Autor de la versión en español:</b> Daniel Rouco (<a href="https://github.com/danielrouco" target="_blank" rel="noopener">@danielrouco</a>), <a href="https://github.com/danielrouco/wordle" target="_blank" rel="noopener">danielrouco/wordle</a>. De ahí salen la lista de palabras comunes y las palabras aceptadas. Wordle® es un juego creado por Josh Wardle.</p>
+        <p data-i18n-html="creditos.wordle.diccionario_html"><b>Diccionario:</b> <a href="https://github.com/JorgeDuenasLerin/diccionario-espanol-txt" target="_blank" rel="noopener">JorgeDuenasLerin/diccionario-espanol-txt</a>, usado para el modo «Todo el diccionario».</p>
+        <p data-i18n-html="creditos.wordle.licencia_html"><b>Licencia:</b> ninguno de los dos repositorios incluye un archivo de licencia que hayamos visto, así que los derechos siguen siendo de sus autores.</p>
+        <p class="cr-mod" data-i18n="creditos.wordle.cambios">Cambios aquí: el programa se ha escrito de nuevo para esta aplicación (teclado en pantalla, dos modos de palabras, adaptación a la pantalla); solo se reutilizan las listas de palabras.</p>
+      </article>
+
+      <article class="cr-card">
+        <h3>🔢 <span data-i18n="game.g2048.title">2048</span></h3>
+        <p data-i18n-html="creditos.g2048.autor_html"></p>
+        <p data-i18n-html="creditos.g2048.repo_html"></p>
+        <p data-i18n-html="creditos.g2048.licencia_html"></p>
+        <p class="cr-mod" data-i18n="creditos.g2048.cambios"></p>
+      </article>
+
+      <article class="cr-card">
+        <h3>🀄 <span data-i18n="game.mahjong.title">Mahjong</span></h3>
+        <p data-i18n-html="creditos.mah.autor_html"></p>
+        <p data-i18n-html="creditos.mah.repo_html"></p>
+        <p data-i18n-html="creditos.mah.licencia_html"></p>
+        <p class="cr-mod" data-i18n="creditos.mah.cambios"></p>
+      </article>
+
+      <article class="cr-card">
+        <h3>🔗 <span data-i18n="game.tuberia.title">Tubería</span></h3>
+        <p data-i18n-html="creditos.zip.autor_html"></p>
+        <p data-i18n-html="creditos.zip.repo_html"></p>
+        <p data-i18n-html="creditos.zip.licencia_html"></p>
+        <p class="cr-mod" data-i18n="creditos.zip.cambios"></p>
+      </article>
+
+      <article class="cr-card">
+        <h3>🎴 <span data-i18n="game.brisca.title">Brisca</span> · 🧮 <span data-i18n="game.sudoku.title">Sudoku</span></h3>
+        <p data-i18n-html="creditos.propios.texto_html"></p>
+      </article>
+
+      <article class="cr-card">
+        <h3>🎵 <span data-i18n="game.simon.title">Simon dice</span> · 🔴 <span data-i18n="game.conecta4.title">Conecta 4</span> · ✏️ <span data-i18n="game.crucigrama.title">Crucigrama</span></h3>
+        <p data-i18n-html="creditos.propios2.texto_html"></p>
+      </article>
+
+      <article class="cr-card">
+        <h3>🖼️ <span data-i18n="creditos.fotos.titulo">Fotos del puzzle</span></h3>
+        <p data-i18n-html="creditos.fotos.p1_html">Las fotos de Fonz, Bestué, Castejón del Puente y la Peña Montañesa proceden de <a href="https://commons.wikimedia.org/" target="_blank" rel="noopener">Wikipedia / Wikimedia Commons</a>, donde cada archivo indica a su autor y su licencia (normalmente Creative Commons, que exige citar al autor). Gracias a todas las personas que las compartieron.</p>
+        <p data-i18n-html="creditos.fotos.p2_html">La imagen de Castejón del Puente procede también de <a href="https://turismosomontano.es/es/que-ver-que-hacer/pueblos/castejon-del-puente" target="_blank" rel="noopener">Turismo Somontano</a>.</p>
+        <p data-i18n="creditos.fotos.p3">Las demás fotos de ejemplo (atardecer, noche, mar y ciudad) son dibujos propios hechos para esta aplicación.</p>
+      </article>
+
+      <article class="cr-card">
+        <h3>📱 <span data-i18n="creditos.app.titulo">Esta aplicación</span></h3>
+        <p data-i18n="creditos.app.texto">Recopilación, adaptación y publicación: Francisco Tudel, con la ayuda de Claude. El código de cada juego pertenece a sus autores y se usa según lo indicado arriba.</p>
+      </article>
+    </div>
+  </section>
+
+  <!-- Juego en pantalla completa -->
+  <div id="player" hidden>
+    <header id="bar">
+      <button id="bar-home" aria-label="Menú del juego" data-i18n-attr="aria-label:app.menuAria">
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><path d="M12 3 2 12h3v8h5v-5h4v5h5v-8h3z"/></svg>
+      </button>
+      <div id="bar-title" data-i18n="app.gameDefault">Juego</div>
+      <button id="bar-mute" aria-label="Silenciar" data-i18n-attr="aria-label:app.mute">🔊</button>
+      <button id="bar-menu" aria-label="Pantalla completa" data-i18n-attr="aria-label:app.fsAria">⛶</button>
+    </header>
+    <div id="stage">
+      <div id="loading"><div class="spinner"></div></div>
+      <iframe id="frame" title="Juego" data-i18n-attr="title:app.gameDefault" allow="autoplay; fullscreen; gamepad"></iframe>
+    </div>
+  </div>
+
+  <!-- Menú dentro del juego -->
+  <div id="menu" hidden>
+    <div class="sheet" role="dialog" aria-modal="true" aria-label="Menú" data-i18n-attr="aria-label:app.menu">
+      <h2 id="menu-title" data-i18n="app.gameDefault">Juego</h2>
+      <button id="m-resume" class="big primary" data-i18n="app.resume">▶️ Seguir jugando</button>
+      <button id="m-fs" class="big" data-i18n="app.fullscreen" hidden>⛶ Pantalla completa</button>
+      <button id="m-restart" class="big" data-i18n="app.restart">🔄 Empezar de nuevo</button>
+      <button id="m-home" class="big" data-i18n="app.home">🏠 Volver al inicio</button>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

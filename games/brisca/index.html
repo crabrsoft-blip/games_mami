@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <script src="../_shared/mute.js"></script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+  <title>Brisca</title>
+  <link rel="stylesheet" href="../_shared/theme.css">
+  <script src="../_shared/i18n.js"></script>
+  <link rel="stylesheet" href="brisca.css">
+</head>
+<body>
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="s0" viewBox="-10 -10 20 20"><circle r="9" fill="#f59e0b" stroke="#92400e" stroke-width="1.5"/><circle r="5.5" fill="none" stroke="#92400e" stroke-width="1"/><circle r="2.2" fill="#fde68a" stroke="#92400e" stroke-width=".8"/></symbol>
+    <symbol id="s1" viewBox="-10 -10 20 20"><path d="M-7-8H7C7 0 3.5 3.5 1.2 4.5V7.5H5.5V9.5H-5.5V7.5H-1.2V4.5C-3.5 3.5-7 0-7-8Z" fill="#dc2626" stroke="#7f1d1d" stroke-width="1.2"/><path d="M-4.5-6.2H4.5" stroke="#fca5a5" stroke-width="1.2"/></symbol>
+    <symbol id="s2" viewBox="-10 -10 20 20"><path d="M0-10L2.6-6V3H-2.6V-6Z" fill="#cbd5e1" stroke="#1e3a8a" stroke-width="1.1"/><rect x="-6" y="3" width="12" height="2" rx="1" fill="#1d4ed8"/><rect x="-1.1" y="5" width="2.2" height="3" fill="#1e3a8a"/><circle cy="9" r="1.4" fill="#1d4ed8"/></symbol>
+    <symbol id="s3" viewBox="-10 -10 20 20"><g transform="rotate(28)"><path d="M-2.2 9L-3.6-4Q-6-9 0-10Q6-9 3.6-4L2.2 9Z" fill="#16a34a" stroke="#14532d" stroke-width="1.2"/><circle cx="-1" cy="-3" r=".9" fill="#14532d"/><circle cx="1.4" cy="0" r=".9" fill="#14532d"/></g></symbol>
+  </svg>
+
+  <main id="game">
+    <header id="top">
+      <div id="score" class="t-panel">
+        <div class="team"><b data-i18n="brisca.tu">Tú</b><span id="p0">0</span></div>
+        <div class="team"><b data-i18n="brisca.maquina">Máquina</b><span id="p1">0</span></div>
+        <div class="team"><b data-i18n="brisca.ganadas">Ganadas</b><span id="rec" class="small">0 – 0</span></div>
+      </div>
+      <div id="deck" class="t-panel">
+        <div id="trumpcard"></div>
+        <div class="dk"><small data-i18n="brisca.triunfo">Triunfo</small><b id="trumpname"></b><small><span data-i18n="brisca.mazo">Mazo</span>: <span id="stockn">0</span></small></div>
+      </div>
+    </header>
+    <section id="opp"></section>
+    <section id="table"><div id="tcont"></div></section>
+    <section id="acts">
+      <div id="msg"></div>
+      <div id="btns">
+        <button class="t-btn" id="b-hint" data-i18n="brisca.pista">💡 Pista</button>
+        <button class="t-btn" id="b-rules" data-i18n="brisca.reglas">📖 Reglas</button>
+      </div>
+    </section>
+    <section id="hand"></section>
+  </main>
+
+  <div id="ov" class="t-overlay">
+    <h2>🎴 Brisca</h2>
+    <p class="hint" data-i18n="brisca.ayuda">Juegas contra la máquina con la baraja española. Toca una carta para jugarla. Gana la baza la carta más alta del palo que salió, o cualquier carta de triunfo. Gana quien sume más de 60 puntos.</p>
+    <div class="opt" id="opt-deck" hidden><span data-i18n="guinote.cartas">Cartas</span><div class="seg" id="seg-deck"></div></div>
+    <div class="row">
+      <button class="t-btn primary" id="btn-go" data-i18n="compartido.jugar">Jugar</button>
+    </div>
+  </div>
+  <div id="ov-end" class="t-overlay" hidden>
+    <h2 id="end-title"></h2>
+    <p id="end-body"></p>
+    <button class="t-btn primary" id="btn-again" data-i18n="compartido.jugarOtra">Jugar otra vez</button>
+  </div>
+  <div id="ov-rules" class="t-overlay" hidden>
+    <h2 data-i18n="brisca.reglas_titulo">Cómo se juega</h2>
+    <div class="rtext" data-i18n-html="brisca.reglas_html"></div>
+    <button class="t-btn primary" id="rules-close" data-i18n="brisca.cerrar">Cerrar</button>
+  </div>
+  <script src="brisca.js"></script>
+</body>
+</html>

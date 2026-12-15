@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <script src="../_shared/mute.js"></script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+  <title>Rebota y sube</title>
+  <link rel="stylesheet" href="../_shared/theme.css">
+  <script src="../_shared/i18n.js"></script>
+  <style>
+    html, body { background: #000; background-image: none; }
+    body { position: fixed; inset: 0; overflow: hidden; }
+    #box { overflow: hidden; background: #000; border-radius: 6px; box-shadow: 0 0 0 2px rgba(255,255,255,.25), 0 10px 40px rgba(0,0,0,.6); }
+    #box canvas { display: block; }
+    .BrickItGameCanvas, .BounceItGameCanvas { background: #000; }
+  </style>
+</head>
+<body>
+  <div style="display:none">
+  </div>
+  <div id="box"></div>
+  <script src="../_shared/scalefit.js"></script>
+  <script>
+    var net; var touch = ('ontouchstart' in window) || navigator.maxTouchPoints > 0;
+    var myBrowser = { isMobile: touch, isAppMode: true, device: { family: '', generation: '' }, OS: { name: '', version: '' } };
+    net = window.net || {}; net.pretopia = net.pretopia || {}; net.pretopia.DEVICE = myBrowser;
+  </script>
+  <script src="bounceit.js"></script>
+  <script src="lang.js"></script>
+  <script>
+    I18N.ready.then(function () {
+      var box = document.getElementById('box');
+      // Vertical: se alarga la zona de juego hasta llenar la pantalla; horizontal: tamaño fijo y se escala.
+      var W = 340, H = 480;
+      if (window.innerWidth < window.innerHeight) H = Math.max(440, Math.min(680, Math.round(340 * window.innerHeight / window.innerWidth)));
+      ScaleFit.init(box, W, H);
+      box.id = 'BounceItDiv';
+      var game = new net.pretopia.BounceIt('BounceItDiv');
+      game.main({ attachKeyboard: true, attachTouchControls: true, gameAreaWidth: W, gameAreaHeight: H, accelerometerEnabled: false });
+      document.addEventListener('visibilitychange', function () { if (document.hidden) { try { game.pause(true); } catch (e) {} } });
+    });
+  </script>
+</body>
+</html>

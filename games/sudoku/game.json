@@ -1,0 +1,14 @@
+{
+  "title": "Sudoku",
+  "description": "Rellena la cuadrícula sin repetir números, sin prisas",
+  "emoji": "🧮",
+  "color": "#7c3aed",
+  "order": 16,
+  "added": "2026-12-13",
+  "tags": [
+    "numeros",
+    "logica",
+    "tranquilo",
+    "clasico"
+  ]
+}

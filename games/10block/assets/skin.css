@@ -1,0 +1,39 @@
+/* Aspecto común (ver ../_shared/theme.css) sobre el 10Block original */
+:root {
+  --color-bg: transparent;
+  --color-board: rgba(255, 255, 255, .10);
+  --color-cell-empty: rgba(255, 255, 255, .13);
+  --color-overlay-backdrop: rgba(30, 6, 60, .78);
+  --radius: 10px;
+  --screen-pad: 10px;
+  --min-cell: 14px;
+}
+html, body { min-height: 0; height: 100%; overflow: hidden; background-color: var(--bg1); background-image: var(--bg-image); background-repeat: no-repeat; background-attachment: fixed; font-family: var(--font); }
+body { display: block; }
+#app { width: 100%; height: 100%; overflow: hidden; }
+.board, .tray { box-shadow: inset 0 0 0 1px var(--panel-line), 0 8px 22px rgba(0,0,0,.25); border-radius: 18px; }
+.board__cell, .tray__piece-cell, .ghost__cell { border-radius: 7px; }
+.hud__label { font-size: 12px; font-weight: 600; letter-spacing: .12em; }
+.hud__score { font-size: clamp(22px, 5vmin, 34px); font-weight: 800; }
+.hud__mute {
+  width: 44px; height: 44px; padding: 0; font-size: 22px; line-height: 1; letter-spacing: 0;
+  border-radius: 50%; background: rgba(255,255,255,.16); border: 1px solid var(--panel-line); opacity: 1;
+}
+.overlay__button, .start-gate__button {
+  background: #fff; color: #3b0764; border-radius: 999px; font-weight: 800;
+  padding: 14px 30px; font-size: 22px; letter-spacing: 0;
+}
+.start-gate__rules, .version { display: none !important; }
+.overlay__heading, .combo-callout { color: #fff; }
+.combo-callout { color: var(--gold); }
+.start-gate, .overlay { backdrop-filter: blur(3px); }
+
+/* Horizontal: marcador apilado y bandeja más pequeña para que todo quepa en el alto */
+@media (min-aspect-ratio: 13/10) {
+  :root { --tray-scale: .36; }
+}
+#app[data-orientation=landscape] .hud {
+  grid-template-columns: 1fr; row-gap: 4px; justify-items: start; padding: 2px 4px;
+}
+#app[data-orientation=landscape] .hud__score { font-size: clamp(20px, 6vh, 30px); }
+#app[data-orientation=landscape] .hud__mute { justify-self: start; width: 38px; height: 38px; font-size: 18px; }

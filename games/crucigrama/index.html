@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <script src="../_shared/mute.js"></script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+  <title>Crucigrama</title>
+  <link rel="stylesheet" href="../_shared/theme.css">
+  <link rel="stylesheet" href="../_shared/simple.css">
+  <script src="../_shared/i18n.js"></script>
+  <link rel="stylesheet" href="crucigrama.css">
+</head>
+<body>
+  <main class="sg">
+    <section class="sg-top t-panel">
+      <div class="t-stat"><span class="l" data-i18n="cruci.palabras">Palabras</span><span class="v" id="done">0/0</span></div>
+      <div class="t-stat"><span class="l" data-i18n="cruci.pistas">Ayudas</span><span class="v" id="hints">0</span></div>
+      <button class="round" id="btn-menu" aria-label="Menú" data-i18n-attr="aria-label:app.menu">☰</button>
+    </section>
+    <section class="sg-area"><div id="grid"></div></section>
+    <section class="sg-ctl">
+      <div id="clue">
+        <button class="nav" id="prev" aria-label="◀">◀</button>
+        <div id="ctext"></div>
+        <button class="nav" id="next" aria-label="▶">▶</button>
+      </div>
+      <div id="kb"></div>
+      <div id="tools">
+        <button class="t-btn" id="t-hint" data-i18n="cruci.ayuda">💡 Letra</button>
+        <button class="t-btn" id="t-word" data-i18n="cruci.palabra">💡 Palabra</button>
+        <button class="t-btn" id="t-check" data-i18n="cruci.comprobar">✔ Comprobar</button>
+      </div>
+    </section>
+  </main>
+  <div id="ov" class="t-overlay">
+    <h2 id="ov-title">✏️ Crucigrama</h2>
+    <p class="hint" id="ov-text" data-i18n="cruci.ayudaTxt">Rellena la cuadrícula con las palabras que corresponden a cada pista. Toca una casilla para empezar y escribe con el teclado de la pantalla. Toca otra vez la misma casilla para cambiar entre horizontal y vertical. No hay prisa.</p>
+    <p class="hint" data-i18n="cruci.nota">Las pistas están en español.</p>
+    <p class="hint" data-i18n="cruci.nivel">Elige el nivel:</p>
+    <div class="row">
+      <button class="t-btn primary" data-lv="0" data-i18n="sweepit.facil">Fácil</button>
+      <button class="t-btn primary" data-lv="1" data-i18n="sweepit.normal">Normal</button>
+      <button class="t-btn primary" data-lv="2" data-i18n="sweepit.dificil">Difícil</button>
+    </div>
+    <button class="t-btn" id="btn-close" hidden data-i18n="compartido.seguir">Seguir jugando</button>
+  </div>
+  <script src="palabras.js"></script>
+  <script src="crucigrama.js"></script>
+</body>
+</html>

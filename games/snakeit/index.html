@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <script src="../_shared/mute.js"></script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+  <title>La serpiente</title>
+  <link rel="stylesheet" href="../_shared/theme.css">
+  <link rel="stylesheet" href="../_shared/simple.css">
+  <script src="../_shared/i18n.js"></script>
+  <link rel="stylesheet" href="snakeit.css">
+</head>
+<body>
+  <main class="sg">
+    <section class="sg-top t-panel">
+      <div class="t-stat"><span class="l" data-i18n="compartido.puntos">Puntos</span><span class="v" id="score">0</span></div>
+      <div class="t-stat"><span class="l" data-i18n="compartido.record">Récord</span><span class="v" id="best">0</span></div>
+      <button class="round" id="btn-pause" aria-label="Pausa" data-i18n-attr="aria-label:compartido.pausa">⏸</button>
+    </section>
+    <section class="sg-area"><div id="wrap" class="sg-sq"><canvas id="cv"></canvas></div></section>
+    <section class="sg-ctl">
+      <div id="dpad">
+        <button data-d="U" style="grid-area:u" aria-label="↑">▲</button>
+        <button data-d="L" style="grid-area:l" aria-label="←">◀</button>
+        <button data-d="R" style="grid-area:r" aria-label="→">▶</button>
+        <button data-d="D" style="grid-area:d" aria-label="↓">▼</button>
+      </div>
+    </section>
+  </main>
+  <div id="ov" class="t-overlay">
+    <h2 id="ov-title">🐍 La serpiente</h2>
+    <p class="hint" id="ov-text" data-i18n="snakeit.ayuda">Guía a la serpiente hacia las manzanas con los botones, deslizando el dedo por el tablero o con las flechas del teclado. Si sales por un lado, entras por el contrario. ¡No te muerdas la cola!</p>
+    <button class="t-btn primary" id="btn-go" data-i18n="compartido.jugar">Jugar</button>
+  </div>
+  <script src="snakeit.js"></script>
+</body>
+</html>
