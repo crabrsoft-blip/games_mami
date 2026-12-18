@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <script src="../_shared/mute.js"></script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+  <title>Solitario Spider</title>
+  <link rel="stylesheet" href="../_shared/theme.css">
+  <link rel="stylesheet" href="../_shared/simple.css">
+  <link rel="stylesheet" href="../_shared/frcards.css">
+  <script src="../_shared/i18n.js"></script>
+  <script src="../_shared/frcards.js"></script>
+  <link rel="stylesheet" href="../_shared/cardgame.css">
+</head>
+<body>
+  <main class="sg">
+    <section class="sg-top t-panel">
+      <div class="t-stat"><span class="l" data-i18n="klon.movs">Movimientos</span><span class="v" id="mv">0</span></div>
+      <div class="t-stat"><span class="l" data-i18n="spi.series">Series</span><span class="v" id="fd">0/8</span></div>
+      <button class="round" id="btn-menu" aria-label="Menú" data-i18n-attr="aria-label:app.menu">☰</button>
+    </section>
+    <section class="sg-area" id="area"><div id="board"></div></section>
+    <section class="sg-ctl">
+      <p class="hint" id="msg"></p>
+      <div id="tools">
+        <button class="t-btn" id="t-undo" data-i18n="klon.deshacer">↩ Deshacer</button>
+        <button class="t-btn" id="t-hint" data-i18n="klon.pista">💡 Pista</button>
+        <button class="t-btn" id="t-deal" data-i18n="spi.repartir">🂠 Repartir</button>
+      </div>
+    </section>
+  </main>
+  <div id="ov" class="t-overlay">
+    <h2 id="ov-title">🕷️ Spider</h2>
+    <p class="hint" id="ov-text" data-i18n="spi.ayuda">Forma series completas del Rey al As, todas del mismo palo: cada serie completa desaparece. Una carta se puede poner sobre otra de un número más, sea del palo que sea, pero solo se mueven juntas las cartas seguidas del mismo palo. Toca una carta y luego la columna a la que quieres llevarla. Toca el mazo (abajo a la derecha) para repartir una carta en cada columna; para repartir no puede haber columnas vacías.</p>
+    <p class="hint" data-i18n="spi.palos">¿Con cuántos palos quieres jugar?</p>
+    <div class="row">
+      <button class="t-btn primary" data-suits="1" data-i18n="spi.un">1 palo (fácil)</button>
+      <button class="t-btn primary" data-suits="2" data-i18n="spi.dos">2 palos</button>
+      <button class="t-btn primary" data-suits="4" data-i18n="spi.cuatro">4 palos (difícil)</button>
+    </div>
+    <button class="t-btn" id="btn-close" hidden data-i18n="compartido.seguir">Seguir jugando</button>
+  </div>
+  <script src="spider.js"></script>
+</body>
+</html>

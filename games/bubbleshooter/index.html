@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <script src="../_shared/mute.js"></script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+  <title>Bubble shooter</title>
+  <link rel="stylesheet" href="../_shared/theme.css">
+  <link rel="stylesheet" href="../_shared/simple.css">
+  <script src="../_shared/i18n.js"></script>
+  <style>
+    .round { width: 48px; height: 48px; border: 0; border-radius: 50%; background: rgba(255,255,255,.16); box-shadow: inset 0 0 0 1px var(--panel-line); font-size: 20px; padding: 0; }
+    .sg-area { display: block; position: relative; }
+    #cv { position: absolute; inset: 0; width: 100%; height: 100%; touch-action: none; }
+    #msg { text-align: center; font-size: clamp(16px, 3.8vmin, 21px) !important; color: #fff !important; font-weight: 700; padding: 0 !important; min-height: 1.3em; }
+  </style>
+</head>
+<body>
+  <main class="sg">
+    <section class="sg-top t-panel">
+      <div class="t-stat"><span class="l" data-i18n="bub.puntos">Puntos</span><span class="v" id="sc">0</span></div>
+      <div class="t-stat"><span class="l" data-i18n="bub.fila">Fila nueva en</span><span class="v" id="nx">6</span></div>
+      <button class="round" id="btn-menu" aria-label="Menú" data-i18n-attr="aria-label:app.menu">☰</button>
+    </section>
+    <section class="sg-area" id="area"><canvas id="cv"></canvas></section>
+    <section class="sg-ctl"><p class="hint" id="msg" data-i18n="bub.consejo">Arrastra para apuntar y suelta para lanzar. Toca la burbuja pequeña para cambiarla.</p></section>
+  </main>
+  <div id="ov" class="t-overlay">
+    <h2 id="ov-title">🫧 Bubble shooter</h2>
+    <p class="hint" id="ov-text" data-i18n="bub.ayuda">Apunta con el dedo y suelta para lanzar la burbuja. Si juntas tres o más del mismo color, explotan, y las que queden colgando caen. Cada pocos disparos aparece una fila nueva por arriba. Si las burbujas llegan a la línea de abajo, se acaba la partida.</p>
+    <div class="row">
+      <button class="t-btn primary" data-lv="0" data-i18n="sweepit.facil">Fácil</button>
+      <button class="t-btn primary" data-lv="1" data-i18n="sweepit.normal">Normal</button>
+      <button class="t-btn primary" data-lv="2" data-i18n="sweepit.dificil">Difícil</button>
+    </div>
+    <button class="t-btn" id="btn-close" hidden data-i18n="compartido.seguir">Seguir jugando</button>
+  </div>
+  <script src="bubble.js"></script>
+</body>
+</html>

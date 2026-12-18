@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <script src="../_shared/mute.js"></script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+  <title>Solitario Klondike</title>
+  <link rel="stylesheet" href="../_shared/theme.css">
+  <link rel="stylesheet" href="../_shared/simple.css">
+  <link rel="stylesheet" href="../_shared/frcards.css">
+  <script src="../_shared/i18n.js"></script>
+  <script src="../_shared/frcards.js"></script>
+  <link rel="stylesheet" href="../_shared/cardgame.css">
+</head>
+<body>
+  <main class="sg">
+    <section class="sg-top t-panel">
+      <div class="t-stat"><span class="l" data-i18n="klon.movs">Movimientos</span><span class="v" id="mv">0</span></div>
+      <div class="t-stat"><span class="l" data-i18n="klon.fund">Ordenadas</span><span class="v" id="fd">0/52</span></div>
+      <button class="round" id="btn-menu" aria-label="Menú" data-i18n-attr="aria-label:app.menu">☰</button>
+    </section>
+    <section class="sg-area" id="area"><div id="board"></div></section>
+    <section class="sg-ctl">
+      <p class="hint" id="msg"></p>
+      <div id="tools">
+        <button class="t-btn" id="t-undo" data-i18n="klon.deshacer">↩ Deshacer</button>
+        <button class="t-btn" id="t-hint" data-i18n="klon.pista">💡 Pista</button>
+      </div>
+    </section>
+  </main>
+  <div id="ov" class="t-overlay">
+    <h2 id="ov-title">🂡 Klondike</h2>
+    <p class="hint" id="ov-text" data-i18n="klon.ayuda">Lleva todas las cartas a los cuatro montones de arriba a la derecha, de cada palo, del As al Rey. En las columnas se coloca cada carta sobre otra de color distinto y un número más: un 6 rojo sobre un 7 negro. Solo un Rey puede ocupar una columna vacía. Toca una carta y luego el sitio al que quieres llevarla; toca el mazo para robar. Si te equivocas, «Deshacer».</p>
+    <p class="hint" data-i18n="klon.robar">¿Cuántas cartas se roban cada vez?</p>
+    <div class="row">
+      <button class="t-btn primary" data-draw="1" data-i18n="klon.una">De 1 en 1 (fácil)</button>
+      <button class="t-btn primary" data-draw="3" data-i18n="klon.tres">De 3 en 3 (clásico)</button>
+    </div>
+    <button class="t-btn" id="btn-close" hidden data-i18n="compartido.seguir">Seguir jugando</button>
+  </div>
+  <script src="klondike.js"></script>
+</body>
+</html>

@@ -1,0 +1,9 @@
+{
+  "title": "Solitario Klondike",
+  "description": "El solitario de toda la vida con baraja francesa: ordena las cartas por palos",
+  "emoji": "🂡",
+  "color": "#15803d",
+  "order": 23,
+  "added": "2026-12-18",
+  "tags": ["cartas", "logica", "tranquilo", "clasico"]
+}

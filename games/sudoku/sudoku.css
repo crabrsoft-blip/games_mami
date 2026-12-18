@@ -16,11 +16,11 @@
 #pad button:active { background: rgba(255,255,255,.45); }
 #pad button:disabled { opacity: .25; }
 #tools { display: flex; gap: 8px; }
-#tools .t-btn { flex: 1 1 0; padding: 10px 4px; font-size: clamp(14px, 3.8vmin, 18px); }
+#tools .t-btn { flex: 1 1 0; padding: 10px 4px; font-size: clamp(16px, 3.8vmin, 19px); }
 #t-note.on { background: #fbbf24; color: #3b0764; box-shadow: none; }
 @media (orientation: landscape) {
   #pad { grid-template-columns: repeat(5, 1fr); } #pad button { aspect-ratio: 1; font-size: clamp(18px, 6vh, 30px); border-radius: 10px; }
-  #tools { flex-direction: row; } #tools .t-btn { padding: 8px 2px; font-size: 14px; }
+  #tools { flex-direction: row; } #tools .t-btn { padding: 8px 2px; font-size: 16px; }
   #ctl { align-self: stretch; justify-content: center; }
 }
 @media (orientation: landscape) and (min-height: 600px) {

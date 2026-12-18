@@ -118,3 +118,9 @@ La barra superior de cualquier juego tiene un botón 🔊/🔇 que silencia o ac
 - Rompeladrillos (BrickIt) y Rebota y sube (BounceIt) usan el código original, escalado a la pantalla con `games/_shared/scalefit.js`; los textos que dibujan en el canvas se traducen con `lang.js` de cada juego (si cambias un texto en `idiomas/*.json`, ese `lang.js` lo recoge solo).
 - Inunda, Buscaminas y La serpiente están reescritos con el aspecto común (`games/_shared/simple.css`).
 - Wordle usa `games/wordle/palabras.js` (listas de palabras de 5 letras sin tildes, generadas a partir de las listas de los repositorios citados en Créditos).
+
+## Klondike, Spider y Bubble shooter (2026-12-18)
+- `games/klondike`, `games/spider`, `games/bubbleshooter`: reescritos con código propio a partir de la idea y reglas de Akuli/html-games (MIT, licencia en `games/_shared/LICENSE-akuli-html-games.txt`).
+- Las cartas francesas son compartidas: `games/_shared/frcards.css/js`; la maquetación de los solitarios en `games/_shared/cardgame.css`.
+- Manejo táctil: se toca una carta y luego el destino (sin arrastrar). Klondike: 1 o 3 cartas; Spider: 1, 2 o 4 palos.
+- Legibilidad: los textos de las ventanas de fin de partida/ayuda están centralizados al final de `games/_shared/theme.css` (≥18 px); etiquetas ≥13 px.

@@ -1,0 +1,9 @@
+{
+  "title": "Bubble shooter",
+  "description": "Apunta y lanza burbujas: junta 3 del mismo color para hacerlas explotar",
+  "emoji": "🫧",
+  "color": "#7c3aed",
+  "order": 25,
+  "added": "2026-12-18",
+  "tags": ["reflejos", "puzles", "tranquilo"]
+}

@@ -74,3 +74,10 @@ button { font: inherit; color: inherit; cursor: pointer; }
 }
 .t-overlay[hidden] { display: none; }
 .t-overlay h2 { margin: 0; font-size: clamp(28px, 7vmin, 44px); }
+
+/* ---- Legibilidad (revisión de tamaños de letra) ---- */
+.t-overlay p, .t-overlay .hint, .t-overlay [id$="-text"], .t-overlay [id$="-sub"] { font-size: clamp(18px, 4.4vmin, 24px) !important; line-height: 1.35; color: #f3f4f6 !important; max-width: 34em; }
+.t-overlay h2 { font-size: clamp(30px, 8vmin, 48px); }
+.t-overlay .t-btn, .t-overlay button { font-size: clamp(18px, 4.4vmin, 24px); }
+.t-stat .l { font-size: 14px; }
+@media (orientation: landscape) { .sg-top .t-stat .l { font-size: 13px !important; } }

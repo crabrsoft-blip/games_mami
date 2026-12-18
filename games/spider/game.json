@@ -1,0 +1,9 @@
+{
+  "title": "Solitario Spider",
+  "description": "El solitario araña: forma series del Rey al As en un mismo palo (1, 2 o 4 palos)",
+  "emoji": "🕷️",
+  "color": "#0f766e",
+  "order": 24,
+  "added": "2026-12-18",
+  "tags": ["cartas", "logica", "estrategia", "tranquilo"]
+}

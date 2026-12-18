@@ -24,12 +24,12 @@
 .k:active { background: rgba(255,255,255,.5); }
 .k.wide { flex: 1.5 1 0; max-width: 80px; }
 #tools { display: flex; gap: 6px; }
-#tools .t-btn { flex: 1 1 0; padding: 8px 2px; font-size: clamp(13px, 3.3vmin, 17px); min-width: 0; }
+#tools .t-btn { flex: 1 1 0; padding: 8px 2px; font-size: clamp(16px, 3.6vmin, 19px); min-width: 0; }
 @media (orientation: landscape) {
   .sg-ctl { align-self: stretch; justify-content: center; }
   .sg-top { flex-direction: row; padding: 4px 8px; }
   .sg-top .t-stat .v { font-size: 20px; } .round { width: 40px; height: 40px; }
   #ctext { min-height: 0; padding: 3px 6px; font-size: 14px; } .nav { width: 34px; }
   .k { height: clamp(30px, 8.5vh, 44px); font-size: 17px; border-radius: 7px; }
-  #tools .t-btn { padding: 5px 2px; font-size: 13px; } .kr { gap: 3px; } #kb { gap: 3px; }
+  #tools .t-btn { padding: 5px 2px; font-size: 16px; } .kr { gap: 3px; } #kb { gap: 3px; }
 }

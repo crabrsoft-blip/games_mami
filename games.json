@@ -342,5 +342,55 @@
       "puzles",
       "tranquilo"
     ]
+  },
+  {
+    "id": "klondike",
+    "title": "Solitario Klondike",
+    "description": "El solitario de toda la vida con baraja francesa: ordena las cartas por palos",
+    "emoji": "🂡",
+    "color": "#15803d",
+    "icon": null,
+    "path": "games/klondike/index.html",
+    "external": false,
+    "added": "2026-12-18",
+    "tags": [
+      "cartas",
+      "logica",
+      "tranquilo",
+      "clasico"
+    ]
+  },
+  {
+    "id": "spider",
+    "title": "Solitario Spider",
+    "description": "El solitario araña: forma series del Rey al As en un mismo palo (1, 2 o 4 palos)",
+    "emoji": "🕷️",
+    "color": "#0f766e",
+    "icon": null,
+    "path": "games/spider/index.html",
+    "external": false,
+    "added": "2026-12-18",
+    "tags": [
+      "cartas",
+      "logica",
+      "estrategia",
+      "tranquilo"
+    ]
+  },
+  {
+    "id": "bubbleshooter",
+    "title": "Bubble shooter",
+    "description": "Apunta y lanza burbujas: junta 3 del mismo color para hacerlas explotar",
+    "emoji": "🫧",
+    "color": "#7c3aed",
+    "icon": null,
+    "path": "games/bubbleshooter/index.html",
+    "external": false,
+    "added": "2026-12-18",
+    "tags": [
+      "reflejos",
+      "puzles",
+      "tranquilo"
+    ]
   }
 ]
