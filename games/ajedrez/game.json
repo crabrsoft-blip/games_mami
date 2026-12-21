@@ -1,0 +1,9 @@
+{
+  "title": "Ajedrez",
+  "description": "Ajedrez completo contra la máquina, con tres niveles, pistas y deshacer",
+  "emoji": "♞",
+  "color": "#475569",
+  "order": 28,
+  "added": "2026-12-21",
+  "tags": ["tablero", "estrategia", "clasico", "maquina"]
+}

@@ -1,0 +1,9 @@
+{
+  "title": "Damas",
+  "description": "Las damas españolas contra la máquina: captura obligatoria y dama que vuela",
+  "emoji": "⛀",
+  "color": "#b45309",
+  "order": 26,
+  "added": "2026-12-21",
+  "tags": ["tablero", "estrategia", "clasico"]
+}

@@ -1,0 +1,5 @@
+.pc { width: 78%; height: 78%; border-radius: 50%; display: grid; place-items: center; font-size: calc(min(100cqw, 100cqh) / 8 * .5); line-height: 1; pointer-events: none; box-shadow: 0 3px 0 rgba(0,0,0,.45), inset 0 0 0 4px rgba(0,0,0,.18); }
+.pc.w { background: radial-gradient(circle at 35% 30%, #fff, #e2e8f0 70%); color: #b45309; }
+.pc.b { background: radial-gradient(circle at 35% 30%, #f87171, #b91c1c 70%); color: #fde68a; }
+.sq.can .pc { box-shadow: 0 3px 0 rgba(0,0,0,.45), 0 0 0 4px #22c55e; }
+.sq.sel .pc { transform: translateY(-4%); }

@@ -124,3 +124,8 @@ La barra superior de cualquier juego tiene un botón 🔊/🔇 que silencia o ac
 - Las cartas francesas son compartidas: `games/_shared/frcards.css/js`; la maquetación de los solitarios en `games/_shared/cardgame.css`.
 - Manejo táctil: se toca una carta y luego el destino (sin arrastrar). Klondike: 1 o 3 cartas; Spider: 1, 2 o 4 palos.
 - Legibilidad: los textos de las ventanas de fin de partida/ayuda están centralizados al final de `games/_shared/theme.css` (≥18 px); etiquetas ≥13 px.
+
+## Damas, Reversi, Ajedrez, Nonogramas, Mastermind, Pac-Man, Invasores y Rana (2026-12-21)
+- Origen de las ideas: `originales/html-css-javascript-games-main` (Talha Bin Yousaf, MIT; licencia en `games/_shared/LICENSE-talha-html-css-js-games.txt`). Todos son reescrituras propias con el aspecto común.
+- Carpetas: `games/damas` (damas españolas: captura obligatoria y mayoritaria, dama voladora), `reversi`, `ajedrez` (reglas completas y comprobadas con perft; niveles 2/3/4 jugadas de profundidad), `nonogramas` (dibujos generados con solución lógica única), `mastermind`, `pacman`, `invasores`, `rana`.
+- Compartido: `_shared/board8.css` (tablero 8x8), `_shared/arcade.css` y `_shared/input.js` (cruceta, deslizar el dedo y teclado).

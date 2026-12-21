@@ -1,0 +1,3 @@
+.pc { font-size: calc(min(100cqw, 100cqh) / 8 * .78); line-height: 1; pointer-events: none; font-family: "Segoe UI Symbol", "Noto Sans Symbols 2", "DejaVu Sans", system-ui, sans-serif; }
+.pc.w { color: #fff; text-shadow: 0 0 2px #000, 0 0 2px #000, 0 0 3px #000, 0 1px 0 #000; }
+.pc.b { color: #111827; text-shadow: 0 0 2px #fff, 0 0 1px #fff; }

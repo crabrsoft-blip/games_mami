@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <script src="../_shared/mute.js"></script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+  <title>Mastermind</title>
+  <link rel="stylesheet" href="../_shared/theme.css">
+  <link rel="stylesheet" href="../_shared/simple.css">
+  <script src="../_shared/i18n.js"></script>
+  <link rel="stylesheet" href="mastermind.css">
+</head>
+<body>
+  <main class="sg">
+    <section class="sg-top t-panel">
+      <div class="t-stat"><span class="l" data-i18n="mm.intento">Intento</span><span class="v" id="try">1/10</span></div>
+      <button class="round" id="btn-menu" aria-label="Menú" data-i18n-attr="aria-label:app.menu">☰</button>
+    </section>
+    <section class="sg-area" id="area"><div id="rows"></div></section>
+    <section class="sg-ctl">
+      <p class="hint" id="msg"></p>
+      <div id="pal"></div>
+      <div class="ctl-row">
+        <button class="t-btn" id="btn-del" data-i18n="mm.borrar">⌫ Borrar</button>
+        <button class="t-btn primary big" id="btn-ok" data-i18n="mm.comprobar">✔ Probar</button>
+      </div>
+    </section>
+  </main>
+  <div id="ov" class="t-overlay">
+    <h2 id="ov-title">🎯 Mastermind</h2>
+    <p class="hint" id="ov-text" data-i18n="mm.ayuda">La máquina esconde una combinación de colores. Elige colores tocándolos abajo y pulsa «Probar». Cada ficha negra pequeña es un color bien puesto en su sitio; cada ficha blanca es un color que está en la combinación, pero en otro sitio. Descubre la combinación antes de quedarte sin intentos.</p>
+    <div class="row">
+      <button class="t-btn primary" data-lv="0" data-i18n="sweepit.facil">Fácil</button>
+      <button class="t-btn primary" data-lv="1" data-i18n="sweepit.normal">Normal</button>
+      <button class="t-btn primary" data-lv="2" data-i18n="sweepit.dificil">Difícil</button>
+    </div>
+    <p class="hint" id="lv-info"></p>
+    <button class="t-btn" id="btn-close" hidden data-i18n="compartido.seguir">Seguir jugando</button>
+  </div>
+  <script src="mastermind.js"></script>
+</body>
+</html>

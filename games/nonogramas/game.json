@@ -1,0 +1,9 @@
+{
+  "title": "Nonogramas",
+  "description": "Los números de los bordes te dicen qué casillas pintar para descubrir el dibujo",
+  "emoji": "🔢",
+  "color": "#0e7490",
+  "order": 29,
+  "added": "2026-12-21",
+  "tags": ["logica", "puzles", "tranquilo", "numeros"]
+}

@@ -392,5 +392,132 @@
       "puzles",
       "tranquilo"
     ]
+  },
+  {
+    "id": "damas",
+    "title": "Damas",
+    "description": "Las damas españolas contra la máquina: captura obligatoria y dama que vuela",
+    "emoji": "⛀",
+    "color": "#b45309",
+    "icon": null,
+    "path": "games/damas/index.html",
+    "external": false,
+    "added": "2026-12-21",
+    "tags": [
+      "tablero",
+      "estrategia",
+      "clasico"
+    ]
+  },
+  {
+    "id": "reversi",
+    "title": "Reversi",
+    "description": "Rodea las fichas del contrario para darles la vuelta; gana quien tenga más",
+    "emoji": "⚫",
+    "color": "#15803d",
+    "icon": null,
+    "path": "games/reversi/index.html",
+    "external": false,
+    "added": "2026-12-21",
+    "tags": [
+      "tablero",
+      "estrategia",
+      "clasico"
+    ]
+  },
+  {
+    "id": "ajedrez",
+    "title": "Ajedrez",
+    "description": "Ajedrez completo contra la máquina, con tres niveles, pistas y deshacer",
+    "emoji": "♞",
+    "color": "#475569",
+    "icon": null,
+    "path": "games/ajedrez/index.html",
+    "external": false,
+    "added": "2026-12-21",
+    "tags": [
+      "tablero",
+      "estrategia",
+      "clasico",
+      "maquina"
+    ]
+  },
+  {
+    "id": "nonogramas",
+    "title": "Nonogramas",
+    "description": "Los números de los bordes te dicen qué casillas pintar para descubrir el dibujo",
+    "emoji": "🔢",
+    "color": "#0e7490",
+    "icon": null,
+    "path": "games/nonogramas/index.html",
+    "external": false,
+    "added": "2026-12-21",
+    "tags": [
+      "logica",
+      "puzles",
+      "tranquilo",
+      "numeros"
+    ]
+  },
+  {
+    "id": "mastermind",
+    "title": "Mastermind",
+    "description": "Adivina la combinación secreta de colores con las pistas de cada intento",
+    "emoji": "🎯",
+    "color": "#be185d",
+    "icon": null,
+    "path": "games/mastermind/index.html",
+    "external": false,
+    "added": "2026-12-21",
+    "tags": [
+      "logica",
+      "puzles",
+      "tranquilo"
+    ]
+  },
+  {
+    "id": "pacman",
+    "title": "Pac-Man",
+    "description": "Come todos los puntos del laberinto y huye de los fantasmas; tres velocidades",
+    "emoji": "🟡",
+    "color": "#ca8a04",
+    "icon": null,
+    "path": "games/pacman/index.html",
+    "external": false,
+    "added": "2026-12-21",
+    "tags": [
+      "reflejos",
+      "clasico"
+    ]
+  },
+  {
+    "id": "invasores",
+    "title": "Invasores del espacio",
+    "description": "Defiende la Tierra disparando a los extraterrestres antes de que bajen hasta ti",
+    "emoji": "👾",
+    "color": "#4338ca",
+    "icon": null,
+    "path": "games/invasores/index.html",
+    "external": false,
+    "added": "2026-12-21",
+    "tags": [
+      "reflejos",
+      "clasico"
+    ]
+  },
+  {
+    "id": "rana",
+    "title": "Rana cruzando",
+    "description": "Cruza la carretera y el río saltando sobre troncos y tortugas hasta llegar a casa",
+    "emoji": "🐸",
+    "color": "#15803d",
+    "icon": null,
+    "path": "games/rana/index.html",
+    "external": false,
+    "added": "2026-12-21",
+    "tags": [
+      "reflejos",
+      "clasico"
+    ]
   }
 ]

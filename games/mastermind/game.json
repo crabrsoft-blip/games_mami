@@ -1,0 +1,9 @@
+{
+  "title": "Mastermind",
+  "description": "Adivina la combinación secreta de colores con las pistas de cada intento",
+  "emoji": "🎯",
+  "color": "#be185d",
+  "order": 30,
+  "added": "2026-12-21",
+  "tags": ["logica", "puzles", "tranquilo"]
+}

@@ -1,0 +1,6 @@
+.rv .sq, .rv .sq.d, .rv .sq.l { background: #15803d; box-shadow: inset 0 0 0 1px rgba(0,0,0,.4); }
+.rv .sq.last { box-shadow: inset 0 0 0 100px rgba(250,204,21,.3), inset 0 0 0 1px rgba(0,0,0,.4); }
+.rv .sq.hintsq { box-shadow: inset 0 0 0 100px rgba(250,204,21,.55); }
+.dk { width: 80%; height: 80%; border-radius: 50%; transition: background .25s, transform .25s; box-shadow: 0 3px 0 rgba(0,0,0,.4); pointer-events: none; }
+.dk.p { background: radial-gradient(circle at 35% 30%, #4b5563, #030712 70%); }
+.dk.m { background: radial-gradient(circle at 35% 30%, #fff, #cbd5e1 70%); }

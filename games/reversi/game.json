@@ -1,0 +1,9 @@
+{
+  "title": "Reversi",
+  "description": "Rodea las fichas del contrario para darles la vuelta; gana quien tenga más",
+  "emoji": "⚫",
+  "color": "#15803d",
+  "order": 27,
+  "added": "2026-12-21",
+  "tags": ["tablero", "estrategia", "clasico"]
+}

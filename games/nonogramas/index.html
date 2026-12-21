@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <script src="../_shared/mute.js"></script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+  <title>Nonogramas</title>
+  <link rel="stylesheet" href="../_shared/theme.css">
+  <link rel="stylesheet" href="../_shared/simple.css">
+  <script src="../_shared/i18n.js"></script>
+  <link rel="stylesheet" href="nonogramas.css">
+</head>
+<body>
+  <main class="sg">
+    <section class="sg-top t-panel">
+      <div class="t-stat"><span class="l" data-i18n="non.rellenas">Pintadas</span><span class="v" id="cnt">0</span></div>
+      <div class="t-stat"><span class="l" data-i18n="non.tamano">Tamaño</span><span class="v" id="sz">5×5</span></div>
+      <button class="round" id="btn-menu" aria-label="Menú" data-i18n-attr="aria-label:app.menu">☰</button>
+    </section>
+    <section class="sg-area" id="area"><div id="ng"></div></section>
+    <section class="sg-ctl">
+      <p class="hint" id="msg"></p>
+      <div class="ctl-row">
+        <button class="t-btn tool on" id="tl-fill" data-i18n="non.pintar">■ Pintar</button>
+        <button class="t-btn tool" id="tl-mark" data-i18n="non.marcar">✕ Marcar</button>
+        <button class="t-btn" id="btn-check" data-i18n="non.comprobar">✔ Comprobar</button>
+      </div>
+    </section>
+  </main>
+  <div id="ov" class="t-overlay">
+    <h2 id="ov-title">🔢 Nonogramas</h2>
+    <p class="hint" id="ov-text" data-i18n="non.ayuda">Hay un dibujo escondido. Los números de cada fila y de cada columna dicen cuántas casillas seguidas hay pintadas: «3 1» es un grupo de 3 casillas, un hueco y luego 1 casilla. Toca una casilla para pintarla, o arrastra el dedo para pintar varias. Con «Marcar» apuntas las casillas que seguro están vacías. Los números se apagan cuando la fila o columna está bien.</p>
+    <div class="row">
+      <button class="t-btn primary" data-n="5" data-i18n="non.n5">5×5 (fácil)</button>
+      <button class="t-btn primary" data-n="7" data-i18n="non.n7">7×7 (normal)</button>
+      <button class="t-btn primary" data-n="10" data-i18n="non.n10">10×10 (difícil)</button>
+    </div>
+    <button class="t-btn" id="btn-close" hidden data-i18n="compartido.seguir">Seguir jugando</button>
+  </div>
+  <script src="nonogramas.js"></script>
+</body>
+</html>
