@@ -5,6 +5,7 @@
   const home = $('home'), grid = $('grid'), player = $('player'), frame = $('frame');
   const loading = $('loading'), menu = $('menu');
   let games = [];
+  let auds = [];   /* audios: programas de RNE y podcasts de Spotify (carpeta audios/) */
   let vids = [];   /* canales de vídeo (videos/canales.json): se muestran como tarjetas en la pestaña «Vídeos» */
   let current = null;
   let wakeLock = null;
@@ -78,7 +79,7 @@
     wrap.innerHTML = `<button class="cbtn"><div class="art">${art}${badge}</div>
       <div class="info"><div class="name">${esc(gt(g, 'title'))}</div>
       <div class="desc">${esc(gt(g, 'desc') || '')}</div>
-      <span class="play">${esc(t(g.video ? 'vid.ver' : 'app.play'))}</span></div></button>`;
+      <span class="play">${esc(t(g.video ? (g.kind === 'rne' || g.kind === 'spotify' ? 'aud.escuchar' : 'vid.ver') : 'app.play'))}</span></div></button>`;
     wrap.firstChild.addEventListener('click', () => openGame(g.id, true));
     if (g.video) return wrap;   /* los vídeos no llevan estrella de favorito */
     const on = favs.has(g.id);
@@ -138,7 +139,8 @@
       all,
       new: games.filter(isNew).sort((a, b) => addedTime(b) - addedTime(a) || byTitle(a, b)),
       find: all.filter(matches),
-      vid: vids
+      vid: vids,
+      aud: auds
     };
     $('finder').hidden = tab !== 'find';
     document.querySelectorAll('.tab').forEach(b => {
@@ -150,10 +152,10 @@
     const list = lists[tab];
     fill(grid, list, animate);
     if (tab === 'find') { renderCloud(); $('fcount').textContent = list.length ? t('app.resultados', { n: list.length }) : ''; }
-    const none = !list.length && (games.length > 0 || tab === 'vid');
+    const none = !list.length && (games.length > 0 || tab === 'vid' || tab === 'aud');
     $('tab-empty').hidden = !none;
     if (none) {
-      $('tab-empty-text').innerHTML = tab === 'find' ? esc(t('app.buscarNada')) : tab === 'vid' ? esc(t('vid.vacio')) : t(tab === 'fav' ? 'app.favEmpty_html' : 'app.newEmpty_html');
+      $('tab-empty-text').innerHTML = tab === 'find' ? esc(t('app.buscarNada')) : tab === 'vid' ? esc(t('vid.vacio')) : tab === 'aud' ? esc(t('aud.vacio')) : t(tab === 'fav' ? 'app.favEmpty_html' : 'app.newEmpty_html');
       $('tab-empty-btn').hidden = tab !== 'fav';
     }
   }
@@ -170,8 +172,17 @@
       const r = await fetch('videos/canales.json', { cache: 'no-cache' });
       const f = (await r.json()).fuentes || [];
       const COL = ['#e11d48', '#7c3aed', '#0891b2', '#16a34a', '#d97706', '#db2777', '#2563eb', '#0d9488'];
-      vids = f.map((x, i) => ({ id: 'video-' + i, title: x.nombre, description: t(x.tipo === 'playlist' ? 'vid.lista' : 'vid.canal'), emoji: x.tipo === 'playlist' ? '📋' : '📺', color: COL[i % COL.length], path: 'videos/index.html?c=' + i, video: true, kind: x.tipo }));
+      vids = f.map((x, i) => ({ id: 'video-' + i, title: x.nombre, dk: x.tipo === 'playlist' ? 'vid.lista' : 'vid.canal', description: t(x.tipo === 'playlist' ? 'vid.lista' : 'vid.canal'), emoji: x.tipo === 'playlist' ? '📋' : '📺', color: COL[i % COL.length], path: 'videos/index.html?c=' + i, video: true, kind: x.tipo }));
     } catch (e) { vids = []; }
+    auds = [];
+    try {
+      const r = await fetch('audios/rne.json', { cache: 'no-cache' });
+      if (r.ok && (await r.json()).length) auds.push({ id: 'audio-rne', title: t('aud.rne'), tk: 'aud.rne', dk: 'aud.rneDesc', description: t('aud.rneDesc'), emoji: '📻', color: '#b45309', path: 'audios/rne.html', video: true, kind: 'rne' });
+    } catch (e) {}
+    try {
+      const r = await fetch('audios/spotify.json', { cache: 'no-cache' });
+      ((await r.json()).podcasts || []).forEach((x, i) => auds.push({ id: 'audio-sp-' + i, title: x.nombre, dk: 'aud.spDesc', description: t('aud.spDesc'), emoji: '🎵', color: '#15803d', path: 'audios/spotify.html?s=' + i, video: true, kind: 'spotify' }));
+    } catch (e) {}
     if (!favs.size) tab = 'all'; /* sin favoritos todavía: se empieza en «Todos» */
     render();
     const id = decodeURIComponent(location.hash.slice(1));
@@ -189,7 +200,7 @@
     catch (e) { frame.src = url; }
   }
 
-  const findGame = id => games.find(x => x.id === id) || vids.find(x => x.id === id);
+  const findGame = id => games.find(x => x.id === id) || vids.find(x => x.id === id) || auds.find(x => x.id === id);
 
   function openGame(id, push) {
     const g = findGame(id);
@@ -322,7 +333,7 @@
     });
     I18N.onChange(() => {
       paintMute();
-      vids.forEach(v => { v.description = t(v.kind === 'playlist' ? 'vid.lista' : 'vid.canal'); });
+      vids.concat(auds).forEach(v => { v.description = t(v.dk); if (v.tk) v.title = t(v.tk); });
       render();
       if (current) { $('menu-title').textContent = gt(current, 'title'); $('bar-title').textContent = gt(current, 'title'); }
     });

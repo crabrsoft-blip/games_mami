@@ -1,0 +1,28 @@
+.in { width:100%; min-height:58px; padding:0 16px; border-radius:16px; border:0; font:inherit; font-size:20px; color:#fff; background:var(--panel); box-shadow:inset 0 0 0 1px var(--line); margin-bottom:10px; }
+.in::placeholder { color:rgba(255,255,255,.65); }
+.hint { margin:6px 2px 12px; opacity:.85; }
+.hint.err { color:#fecaca; opacity:1; }
+.rows { display:flex; flex-direction:column; gap:10px; }
+.row-b { display:block; width:100%; text-align:left; padding:14px 16px; border:0; border-radius:16px; color:#fff; font:inherit; background:var(--panel); box-shadow:inset 0 0 0 1px var(--line); cursor:pointer; }
+.row-b:active { background:rgba(255,255,255,.25); }
+.row-b.on { box-shadow:0 0 0 4px var(--gold); }
+.row-b b { display:block; font-size:20px; line-height:1.25; overflow-wrap:anywhere; }
+.row-b small { display:block; margin-top:4px; font-size:16px; opacity:.85; line-height:1.3; }
+.row-b .d { display:-webkit-box; -webkit-line-clamp:2; line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; }
+.top-b { display:flex; gap:10px; flex-wrap:wrap; margin-bottom:10px; }
+h2.pt { margin:6px 0 12px; font-size:24px; line-height:1.2; overflow-wrap:anywhere; }
+.more { margin:14px auto 0; display:block; }
+/* reproductor fijo abajo */
+body.has-pl { padding-bottom:210px; }
+.pl { position:fixed; left:0; right:0; bottom:0; padding:12px 14px calc(14px + env(safe-area-inset-bottom,0px)); background:linear-gradient(180deg,#4c1d95,#2e1065); box-shadow:0 -8px 24px rgba(0,0,0,.45); z-index:5; }
+.pl-in { max-width:1000px; margin:0 auto; }
+#pl-t { font-size:18px; font-weight:700; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; margin-bottom:6px; }
+.pl-seek { display:flex; align-items:center; gap:10px; font-size:16px; }
+.pl-seek input { flex:1; height:36px; accent-color:var(--gold); }
+.pl-btns { display:flex; justify-content:center; gap:14px; margin-top:6px; }
+.pl-btns button { min-width:84px; min-height:64px; border:0; border-radius:18px; font:inherit; font-size:22px; font-weight:800; color:#fff; background:var(--panel); box-shadow:inset 0 0 0 1px var(--line); cursor:pointer; }
+.pl-btns button:active { background:rgba(255,255,255,.3); }
+.pl-btns #pl-play { min-width:120px; background:var(--red); font-size:30px; }
+.pl-btns small { display:block; font-size:13px; font-weight:600; }
+/* Spotify */
+.sp-frame { width:100%; border:0; border-radius:16px; background:#000; display:block; }

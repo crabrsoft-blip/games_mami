@@ -141,3 +141,19 @@ Para añadir, quitar o corregir uno, edita ese archivo (cada entrada lleva `nomb
 
 Después ejecuta `actualizar.bat` (o `python3 build.py`) y sube los cambios. Los vídeos necesitan internet; el botón rojo
 **«Ver en la app de YouTube»** abre el vídeo elegido en la app de YouTube del dispositivo.
+
+## Sección «Audios»
+
+La pestaña **🎧 Audios** reúne dos cosas, ambas dentro de la carpeta `audios/`:
+
+- **Programas de RNE:** copia el archivo `feeds.json` de `codeberg.org/pamplina/RNE_Programas_RSS` a `audios/rne_feeds.json` y ejecuta `actualizar.bat`
+  (genera `audios/rne.json`, que es el que usa la app). La app deja buscar un programa por nombre, elegir cualquier episodio y escucharlo
+  con botones grandes (atrás/adelante 15 s); recuerda por dónde ibas en cada episodio.
+- **Spotify:** edita `audios/spotify.json` y pega en `url` los enlaces de Spotify (podcast, episodio, lista…). Después, `actualizar.bat`.
+
+Los audios necesitan internet.
+
+### Actualización automática de la lista de RNE
+
+`.github/workflows/actualizar-rne.yml` descarga cada lunes `feeds.json` de Codeberg, ejecuta `build.py` y sube el resultado.
+Se puede lanzar a mano desde la pestaña **Actions** de GitHub. Como esos cambios los sube GitHub, haz **`git pull`** antes de tu siguiente `git push`.

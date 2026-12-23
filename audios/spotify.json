@@ -1,0 +1,8 @@
+{
+  "_ayuda": "Añade aquí los podcasts (o listas, episodios, álbumes) de Spotify. Pega la dirección que da Spotify en «Compartir > Copiar enlace»: por ejemplo https://open.spotify.com/show/XXXXXXXX. Después ejecuta actualizar.bat y sube los cambios.",
+  "podcasts": [
+    { "nombre": "Ejemplo: sustituye este por tu podcast", "url": "https://open.spotify.com/show/4rOoJ6Egrf8K2IrywzwOMk" },
+	{ "nombre": "Aprendí A Llorar", "url": "https://open.spotify.com/show/2KIXcNfPZMbnrSDdnV0mC6" },
+	{ "nombre": "AudioTeleNovela Marina", "url": "https://open.spotify.com/show/129qzGvC7c2fThtG6D390Y" }
+  ]
+}

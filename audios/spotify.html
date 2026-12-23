@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Spotify</title>
+  <link rel="stylesheet" href="../videos/videos.css">
+  <link rel="stylesheet" href="audios.css">
+  <script src="../games/_shared/i18n.js"></script>
+</head>
+<body>
+  <div class="wrap">
+    <div class="bar">
+      <button id="prev" data-i18n-attr="aria-label:aud.spAnterior;title:aud.spAnterior" aria-label="Anterior">◀</button>
+      <select id="sel" data-i18n-attr="aria-label:aud.spElegir" aria-label="Elegir podcast"></select>
+      <button id="next" data-i18n-attr="aria-label:aud.spSiguiente;title:aud.spSiguiente" aria-label="Siguiente">▶</button>
+    </div>
+    <iframe id="frame" class="sp-frame" title="Spotify" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
+    <div class="row">
+      <div id="estado"></div>
+      <a id="open" class="yt" style="background:#1db954;color:#052e16" href="#" target="_blank" rel="noopener" hidden data-i18n="aud.spAbrir">▶ Abrir en la app de Spotify</a>
+    </div>
+    <p class="hint" data-i18n="aud.spAviso">Para oír los episodios completos hay que tener la sesión de Spotify iniciada en el navegador. Si solo suenan fragmentos, usa el botón verde.</p>
+  </div>
+  <script src="common.js"></script>
+  <script src="spotify.js"></script>
+</body>
+</html>

@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>RNE</title>
+  <link rel="stylesheet" href="../videos/videos.css">
+  <link rel="stylesheet" href="audios.css">
+  <script src="../games/_shared/i18n.js"></script>
+</head>
+<body>
+  <div class="wrap">
+    <section id="v-list">
+      <input id="q" class="in" type="search" autocomplete="off" enterkeyhint="search" data-i18n-attr="placeholder:aud.buscarPrograma" placeholder="Buscar programa (por ejemplo: ficción)">
+      <p id="count" class="hint"></p>
+      <div id="progs" class="rows"></div>
+      <button id="more-p" class="btn more" hidden data-i18n="aud.mas">Mostrar más</button>
+    </section>
+    <section id="v-eps" hidden>
+      <div class="top-b">
+        <button id="back" class="btn" data-i18n="aud.volver">← Programas</button>
+        <button id="order" class="btn"></button>
+      </div>
+      <h2 id="ptitle" class="pt"></h2>
+      <input id="qe" class="in" type="search" autocomplete="off" enterkeyhint="search" data-i18n-attr="placeholder:aud.buscarEp" placeholder="Buscar episodio">
+      <p id="estado" class="hint"></p>
+      <div id="eps" class="rows"></div>
+      <button id="more-e" class="btn more" hidden data-i18n="aud.mas">Mostrar más</button>
+      <button id="retry" class="btn more" hidden data-i18n="aud.reintentar">Reintentar</button>
+    </section>
+  </div>
+  <div id="pl" class="pl" hidden>
+    <div class="pl-in">
+      <div id="pl-t"></div>
+      <div class="pl-seek"><span id="pl-cur">0:00</span><input id="pl-bar" type="range" min="0" max="100" step="1" value="0" data-i18n-attr="aria-label:aud.posicion" aria-label="Posición"><span id="pl-dur">0:00</span></div>
+      <div class="pl-btns">
+        <button id="pl-back" data-i18n-attr="aria-label:aud.atras" aria-label="Atrás 15 segundos">⏪<small>15 s</small></button>
+        <button id="pl-play" data-i18n-attr="aria-label:aud.reproducir" aria-label="Reproducir">▶</button>
+        <button id="pl-fwd" data-i18n-attr="aria-label:aud.adelante" aria-label="Adelante 15 segundos">⏩<small>15 s</small></button>
+      </div>
+    </div>
+  </div>
+  <audio id="au" preload="metadata"></audio>
+  <script src="common.js"></script>
+  <script src="rne.js"></script>
+</body>
+</html>

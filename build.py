@@ -16,7 +16,9 @@ GAMES_DIR = os.path.join(ROOT, "games")
 SHELL = ["./", "index.html", "app.css", "app.js", "manifest.webmanifest", "games.json",
          "icons/icon-192.png", "icons/icon-512.png", "icons/icon-maskable-512.png",
          "icons/apple-touch-icon.png", "icons/favicon-32.png",
-         "videos/index.html", "videos/videos.css", "videos/videos.js", "videos/canales.json"]
+         "videos/index.html", "videos/videos.css", "videos/videos.js", "videos/canales.json",
+         "audios/rne.html", "audios/rne.js", "audios/spotify.html", "audios/spotify.js", "audios/common.js",
+         "audios/audios.css", "audios/spotify.json"]
 DEFAULT_EXCLUDE = ["*.md", "LICENSE*", "game.json", ".DS_Store", "Thumbs.db"]
 
 
@@ -69,8 +71,46 @@ def comprobar_idiomas():
     return extra
 
 
+def compactar_rne():
+    """audios/rne_feeds.json (lista completa de programas de RNE) -> audios/rne.json (compacto: [título, rss, descripción])."""
+    raw_p = os.path.join(ROOT, "audios", "rne_feeds.json")
+    if not os.path.isfile(raw_p):
+        print("  (RNE: falta audios/rne_feeds.json; copia ahí el archivo feeds.json de codeberg.org/pamplina/RNE_Programas_RSS)")
+        return []
+    try:
+        data = json.load(open(raw_p, encoding="utf-8"))
+    except Exception as e:
+        print("  ! audios/rne_feeds.json no se puede leer:", e); return []
+    if isinstance(data, dict):
+        lst = next((data[k] for k in ("feeds", "programas", "items", "data") if isinstance(data.get(k), list)), None)
+        data = lst if lst is not None else list(data.values())
+    first = lambda d, ks: next((str(d[k]).strip() for k in ks if d.get(k)), "")
+    out, seen = [], set()
+    for x in data:
+        if isinstance(x, list) and len(x) >= 2:
+            x = {"title": x[0], "rss": next((v for v in x if isinstance(v, str) and ".rss" in v), ""), "description": x[2] if len(x) > 2 else ""}
+        if not isinstance(x, dict):
+            continue
+        d = {str(k).lower(): v for k, v in x.items()}
+        title = first(d, ("título", "titulo", "title", "nombre", "name"))
+        rss = first(d, ("rss", "feed", "feed_url", "rss_url", "url_rss", "xml", "audios_rss"))
+        if not rss:
+            rss = next((v for v in d.values() if isinstance(v, str) and (".rss" in v or "audios.rss" in v)), "")
+        desc = re.sub(r"\s+", " ", first(d, ("descripción", "descripcion", "description", "desc"))).strip()
+        if title and rss and rss not in seen:
+            seen.add(rss); out.append([title, rss, desc[:160]])
+    key = lambda r: re.sub(r"[^a-z0-9 ]", "", __import__("unicodedata").normalize("NFD", r[0].lower()).encode("ascii", "ignore").decode())
+    out.sort(key=key)
+    with open(os.path.join(ROOT, "audios", "rne.json"), "w", encoding="utf-8") as f:
+        json.dump(out, f, ensure_ascii=False, separators=(",", ":"))
+    print(f"  RNE: {len(out)} programas -> audios/rne.json")
+    if not out:
+        print("  ! no se ha reconocido ningún programa en rne_feeds.json (¿formato distinto?)")
+    return ["audios/rne.json"] if out else []
+
+
 def main():
-    games, files = [], list(SHELL) + comprobar_idiomas()
+    games, files = [], list(SHELL) + comprobar_idiomas() + compactar_rne()
     if not os.path.isdir(GAMES_DIR):
         sys.exit("No existe la carpeta games/")
     cdir = os.path.join(GAMES_DIR, "_shared", "cartas")   # barajas (tileset) compartidas por Guiñote y Brisca
