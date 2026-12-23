@@ -129,3 +129,15 @@ La barra superior de cualquier juego tiene un botón 🔊/🔇 que silencia o ac
 - Origen de las ideas: `originales/html-css-javascript-games-main` (Talha Bin Yousaf, MIT; licencia en `games/_shared/LICENSE-talha-html-css-js-games.txt`). Todos son reescrituras propias con el aspecto común.
 - Carpetas: `games/damas` (damas españolas: captura obligatoria y mayoritaria, dama voladora), `reversi`, `ajedrez` (reglas completas y comprobadas con perft; niveles 2/3/4 jugadas de profundidad), `nonogramas` (dibujos generados con solución lógica única), `mastermind`, `pacman`, `invasores`, `rana`.
 - Compartido: `_shared/board8.css` (tablero 8x8), `_shared/arcade.css` y `_shared/input.js` (cruceta, deslizar el dedo y teclado).
+
+
+## Sección «Vídeos»
+
+La pestaña **📺 Vídeos** de la pantalla de inicio muestra los canales y listas de YouTube que hay en `videos/canales.json`.
+Para añadir, quitar o corregir uno, edita ese archivo (cada entrada lleva `nombre`, `tipo` y `id`):
+
+- `"tipo": "canal"` → `id` es el identificador del canal (empieza por `UC` y tiene 24 caracteres).
+- `"tipo": "playlist"` → `id` es lo que aparece detrás de `list=` en la dirección de la lista (puede tener cualquier longitud).
+
+Después ejecuta `actualizar.bat` (o `python3 build.py`) y sube los cambios. Los vídeos necesitan internet; el botón rojo
+**«Ver en la app de YouTube»** abre el vídeo elegido en la app de YouTube del dispositivo.

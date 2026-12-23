@@ -1,0 +1,14 @@
+{
+  "_ayuda": "Edita esta lista para cambiar los canales. tipo: \"canal\" (id empieza por UC y mide 24 caracteres) o \"playlist\" (id de la lista: lo que sale detrás de list= en la dirección de YouTube, de cualquier longitud). Después ejecuta actualizar.bat y sube los cambios.",
+  "fuentes": [
+    { "nombre": "SERIESMSMEXICANAS",              "tipo": "canal",    "id": "UCPbNSA3G9Rjex6iMGBNPALA" },
+    { "nombre": "TELENOVELAS MEXICANAS IA",       "tipo": "canal",    "id": "UCYkfiPx5OHiXA9rGmzU_iyg" },
+    { "nombre": "ESTUDIO MS | NOVELAS MEXICANAS", "tipo": "canal",    "id": "UCdkaQL5BR2QjpnsvY-6lEGA" },
+    { "nombre": "Novelas MDE",                    "tipo": "canal",    "id": "UCTfKeM7RDBMPw7JktLrkpRg" },
+    { "nombre": "Novelas IA",                     "tipo": "canal",    "id": "UCku7D-jIdarOTeC3GABt6aQ" },
+    { "nombre": "Tu Novela IA",                   "tipo": "canal",    "id": "UCljxOXqNfPoBMz43GY0ORZg" },
+    { "nombre": "Películas y Telenov",            "tipo": "playlist", "id": "PLAgoJzoDI3SY" },
+    { "nombre": "Películas y Telenov2",           "tipo": "playlist", "id": "PLft9QUGCZqq4" },
+    { "nombre": "Jesus Manuel el Autoctono",      "tipo": "canal",    "id": "UCGUuOMIeeSOy5y45YR0XIwA" }
+  ]
+}

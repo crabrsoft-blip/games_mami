@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Vídeos</title>
+  <link rel="stylesheet" href="videos.css">
+  <script src="../games/_shared/i18n.js"></script>
+</head>
+<body>
+  <div class="wrap">
+    <div class="bar">
+      <button id="prev" data-i18n-attr="aria-label:vid.anterior;title:vid.anterior" aria-label="Canal anterior">◀</button>
+      <select id="sel" data-i18n-attr="aria-label:vid.elegir" aria-label="Elegir canal o lista"></select>
+      <button id="next" data-i18n-attr="aria-label:vid.siguiente;title:vid.siguiente" aria-label="Canal siguiente">▶</button>
+    </div>
+    <div class="player"><iframe id="frame" title="YouTube" referrerpolicy="strict-origin-when-cross-origin"
+      allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe></div>
+    <div class="row">
+      <div id="estado"></div>
+      <a id="yt" class="yt" href="#" target="_blank" rel="noopener" hidden data-i18n="vid.abrir">▶ Ver en la app de YouTube</a>
+    </div>
+    <div id="lista" class="lista"></div>
+  </div>
+  <script src="videos.js"></script>
+</body>
+</html>

@@ -5,6 +5,7 @@
   const home = $('home'), grid = $('grid'), player = $('player'), frame = $('frame');
   const loading = $('loading'), menu = $('menu');
   let games = [];
+  let vids = [];   /* canales de vídeo (videos/canales.json): se muestran como tarjetas en la pestaña «Vídeos» */
   let current = null;
   let wakeLock = null;
   const t = (k, p) => window.I18N ? I18N.t(k, p) : k;
@@ -73,12 +74,13 @@
     if (animate) wrap.style.animationDelay = Math.min(i, 12) * 50 + 'ms'; else wrap.style.animation = 'none';
     const art = g.icon ? `<img src="${esc(g.icon)}" alt="" onerror="this.replaceWith(Object.assign(document.createElement('span'),{className:'emoji',textContent:'${esc(g.emoji || '🎮')}'}))">`
                        : `<span class="emoji">${esc(g.emoji || '🎮')}</span>`;
-    const badge = isNew(g) ? `<span class="badge-new">${esc(t('app.newBadge'))}</span>` : '';
+    const badge = !g.video && isNew(g) ? `<span class="badge-new">${esc(t('app.newBadge'))}</span>` : '';
     wrap.innerHTML = `<button class="cbtn"><div class="art">${art}${badge}</div>
       <div class="info"><div class="name">${esc(gt(g, 'title'))}</div>
       <div class="desc">${esc(gt(g, 'desc') || '')}</div>
-      <span class="play">${esc(t('app.play'))}</span></div></button>`;
+      <span class="play">${esc(t(g.video ? 'vid.ver' : 'app.play'))}</span></div></button>`;
     wrap.firstChild.addEventListener('click', () => openGame(g.id, true));
+    if (g.video) return wrap;   /* los vídeos no llevan estrella de favorito */
     const on = favs.has(g.id);
     const f = document.createElement('button');
     f.className = 'fav' + (on ? ' on' : '');
@@ -135,7 +137,8 @@
       fav: all.filter(g => favs.has(g.id)),
       all,
       new: games.filter(isNew).sort((a, b) => addedTime(b) - addedTime(a) || byTitle(a, b)),
-      find: all.filter(matches)
+      find: all.filter(matches),
+      vid: vids
     };
     $('finder').hidden = tab !== 'find';
     document.querySelectorAll('.tab').forEach(b => {
@@ -147,10 +150,10 @@
     const list = lists[tab];
     fill(grid, list, animate);
     if (tab === 'find') { renderCloud(); $('fcount').textContent = list.length ? t('app.resultados', { n: list.length }) : ''; }
-    const none = !list.length && games.length > 0;
+    const none = !list.length && (games.length > 0 || tab === 'vid');
     $('tab-empty').hidden = !none;
     if (none) {
-      $('tab-empty-text').innerHTML = tab === 'find' ? esc(t('app.buscarNada')) : t(tab === 'fav' ? 'app.favEmpty_html' : 'app.newEmpty_html');
+      $('tab-empty-text').innerHTML = tab === 'find' ? esc(t('app.buscarNada')) : tab === 'vid' ? esc(t('vid.vacio')) : t(tab === 'fav' ? 'app.favEmpty_html' : 'app.newEmpty_html');
       $('tab-empty-btn').hidden = tab !== 'fav';
     }
   }
@@ -163,10 +166,16 @@
     } catch (e) {
       games = [];
     }
+    try {
+      const r = await fetch('videos/canales.json', { cache: 'no-cache' });
+      const f = (await r.json()).fuentes || [];
+      const COL = ['#e11d48', '#7c3aed', '#0891b2', '#16a34a', '#d97706', '#db2777', '#2563eb', '#0d9488'];
+      vids = f.map((x, i) => ({ id: 'video-' + i, title: x.nombre, description: t(x.tipo === 'playlist' ? 'vid.lista' : 'vid.canal'), emoji: x.tipo === 'playlist' ? '📋' : '📺', color: COL[i % COL.length], path: 'videos/index.html?c=' + i, video: true, kind: x.tipo }));
+    } catch (e) { vids = []; }
     if (!favs.size) tab = 'all'; /* sin favoritos todavía: se empieza en «Todos» */
     render();
     const id = decodeURIComponent(location.hash.slice(1));
-    if (id && games.some(g => g.id === id)) openGame(id, false);
+    if (id && findGame(id)) openGame(id, false);
     if (location.hash === '#creditos') openCredits(false);
   }
 
@@ -180,14 +189,17 @@
     catch (e) { frame.src = url; }
   }
 
+  const findGame = id => games.find(x => x.id === id) || vids.find(x => x.id === id);
+
   function openGame(id, push) {
-    const g = games.find(x => x.id === id);
+    const g = findGame(id);
     if (!g) return;
-    if (g.external && !navigator.onLine) {
+    if ((g.external || g.video) && !navigator.onLine) {
       alert(t('app.offline', { title: gt(g, 'title') }));
       return;
     }
     current = g;
+    $('bar-mute').style.visibility = g.video ? 'hidden' : '';   /* el silencio general no afecta a YouTube */
     if (push) history.pushState({ game: id }, '', '#' + encodeURIComponent(id));
     $('menu-title').textContent = gt(g, 'title');
     $('bar-title').textContent = gt(g, 'title');
@@ -220,7 +232,7 @@
     if (location.hash === '#creditos') { openCredits(false); return; }
     credits.hidden = true;
     const id = decodeURIComponent(location.hash.slice(1));
-    if (id && games.some(g => g.id === id)) { if (!current) openGame(id, false); }
+    if (id && findGame(id)) { if (!current) openGame(id, false); }
     else closeGameUI();
   });
 
@@ -309,7 +321,9 @@
       sel.onchange = () => I18N.setLang(sel.value);
     });
     I18N.onChange(() => {
-      paintMute(); render();
+      paintMute();
+      vids.forEach(v => { v.description = t(v.kind === 'playlist' ? 'vid.lista' : 'vid.canal'); });
+      render();
       if (current) { $('menu-title').textContent = gt(current, 'title'); $('bar-title').textContent = gt(current, 'title'); }
     });
   }

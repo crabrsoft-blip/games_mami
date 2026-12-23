@@ -15,7 +15,8 @@ ROOT = os.path.dirname(os.path.abspath(__file__))
 GAMES_DIR = os.path.join(ROOT, "games")
 SHELL = ["./", "index.html", "app.css", "app.js", "manifest.webmanifest", "games.json",
          "icons/icon-192.png", "icons/icon-512.png", "icons/icon-maskable-512.png",
-         "icons/apple-touch-icon.png", "icons/favicon-32.png"]
+         "icons/apple-touch-icon.png", "icons/favicon-32.png",
+         "videos/index.html", "videos/videos.css", "videos/videos.js", "videos/canales.json"]
 DEFAULT_EXCLUDE = ["*.md", "LICENSE*", "game.json", ".DS_Store", "Thumbs.db"]
 
 

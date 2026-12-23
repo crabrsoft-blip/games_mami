@@ -1,5 +1,5 @@
 self.PRECACHE = {
- "version": "1d17626b49",
+ "version": "d53e7ab0f9",
  "files": [
   "./",
   "app.css",
@@ -705,6 +705,10 @@ self.PRECACHE = {
   "idiomas/es.json",
   "idiomas/idiomas.json",
   "index.html",
-  "manifest.webmanifest"
+  "manifest.webmanifest",
+  "videos/canales.json",
+  "videos/index.html",
+  "videos/videos.css",
+  "videos/videos.js"
  ]
 };
