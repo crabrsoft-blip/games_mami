@@ -9,6 +9,7 @@
     { "nombre": "Tu Novela IA",                   "tipo": "canal",    "id": "UCljxOXqNfPoBMz43GY0ORZg" },
     { "nombre": "Películas y Telenov",            "tipo": "playlist", "id": "PLAgoJzoDI3SY" },
     { "nombre": "Películas y Telenov2",           "tipo": "playlist", "id": "PLft9QUGCZqq4" },
+	{ "nombre": "Franciscanos Santo Espíritu",    "tipo": "canal",    "id": "UC6pWijaJfKucz4hkWwUgrZA" },
     { "nombre": "Jesus Manuel el Autoctono",      "tipo": "canal",    "id": "UCGUuOMIeeSOy5y45YR0XIwA" }
   ]
 }
