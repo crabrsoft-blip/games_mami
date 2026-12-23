@@ -22,7 +22,7 @@ jobs:
           curl -fsSL --retry 3 --retry-delay 5 \
             -o /tmp/feeds.json \
             "https://codeberg.org/pamplina/RNE_Programas_RSS/raw/branch/main/feeds.json"
-          python3 -c "import json; d=json.load(open('/tmp/feeds.json', encoding='utf-8')); assert len(d) > 10, 'lista demasiado corta'"
+          python3 -c "import build; d = build.leer_feeds('/tmp/feeds.json'); assert len(d) > 10, 'lista demasiado corta'"
           cp /tmp/feeds.json audios/rne_feeds.json
 
       - name: Regenerar archivos de la app

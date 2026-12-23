@@ -71,16 +71,25 @@ def comprobar_idiomas():
     return extra
 
 
+def leer_feeds(path):
+    """Lee la lista de feeds. Acepta JSON normal o el formato de RNE_Programas_RSS: objetos separados por comas, sin corchetes."""
+    txt = open(path, encoding="utf-8-sig").read()
+    try:
+        return json.loads(txt)
+    except ValueError:
+        return json.loads("[" + txt.strip().rstrip(",") + "]")
+
+
 def compactar_rne():
     """audios/rne_feeds.json (lista completa de programas de RNE) -> audios/rne.json (compacto: [título, rss, descripción])."""
-    raw_p = os.path.join(ROOT, "audios", "rne_feeds.json")
-    if not os.path.isfile(raw_p):
+    raw_p = next((p for p in (os.path.join(ROOT, "audios", n) for n in ("rne_feeds.json", "feeds.json")) if os.path.isfile(p)), None)
+    if not raw_p:
         print("  (RNE: falta audios/rne_feeds.json; copia ahí el archivo feeds.json de codeberg.org/pamplina/RNE_Programas_RSS)")
         return []
     try:
-        data = json.load(open(raw_p, encoding="utf-8"))
+        data = leer_feeds(raw_p)
     except Exception as e:
-        print("  ! audios/rne_feeds.json no se puede leer:", e); return []
+        print("  ! la lista de RNE no se puede leer:", e); return []
     if isinstance(data, dict):
         lst = next((data[k] for k in ("feeds", "programas", "items", "data") if isinstance(data.get(k), list)), None)
         data = lst if lst is not None else list(data.values())
@@ -93,7 +102,7 @@ def compactar_rne():
             continue
         d = {str(k).lower(): v for k, v in x.items()}
         title = first(d, ("título", "titulo", "title", "nombre", "name"))
-        rss = first(d, ("rss", "feed", "feed_url", "rss_url", "url_rss", "xml", "audios_rss"))
+        rss = first(d, ("rss", "feed", "feed_url", "rss_url", "url_rss", "xml", "audios_rss", "url"))
         if not rss:
             rss = next((v for v in d.values() if isinstance(v, str) and (".rss" in v or "audios.rss" in v)), "")
         desc = re.sub(r"\s+", " ", first(d, ("descripción", "descripcion", "description", "desc"))).strip()

@@ -1,5 +1,5 @@
 self.PRECACHE = {
- "version": "fa7349da65",
+ "version": "cf62d1ad8b",
  "files": [
   "./",
   "app.css",
@@ -8,6 +8,7 @@ self.PRECACHE = {
   "audios/common.js",
   "audios/rne.html",
   "audios/rne.js",
+  "audios/rne.json",
   "audios/spotify.html",
   "audios/spotify.js",
   "audios/spotify.json",
